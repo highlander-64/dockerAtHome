@@ -2,7 +2,7 @@
 # vars file for docker
 
 backup:
-  backup_path: /mnt/backup/docker
+  backup_path: "{{ nas.mounts.backup }}/docker"
   backup_filename: docker-backup.sh
   restore_filename: docker-restore.sh
   control_filename: docker-backup-control.sh
@@ -30,7 +30,7 @@ docker:
 cops:
   templates:
     - { src: cops.j2, dest: "{{ dockerall.compose_files_path }}cops/docker-compose.yaml", user: docker, group: docker }
-    - { src: cops_local_php.j2, dest: "{{ dockerall.compose_files_path }}cops/local.php", user: "{{ nas.userid }}", group: "{{ dockerall.group }}" }
+    - { src: cops_local_php.j2, dest: "{{ dockerall.compose_files_path }}cops/local.php", user: "{{ nas.userid }}", group: "{{ nas.groupid }}" }
 
 fritzbox_exporter:
   user: monitor
@@ -79,6 +79,6 @@ wud:
 paperless_ngx:
   templates:
     - { src: paperless-ngx.j2, dest: "{{ dockerall.compose_files_path }}paperless-ngx/docker-compose.yaml" }
-  mediafolder: /mnt/Aktenschrank/Ablage
-  consumefolder: /mnt/Aktenschrank/Eingang
-  exportfolder: /mnt/Aktenschrank/Ausgang
+  mediafolder: "{{ nas.mounts.paperless }}/Ablage"
+  consumefolder: "{{ nas.mounts.paperless }}/Eingang"
+  exportfolder: "{{ nas.mounts.paperless }}/Ausgang"

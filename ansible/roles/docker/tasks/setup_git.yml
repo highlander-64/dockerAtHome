@@ -2,7 +2,7 @@
 - name: copy docker-control.sh file, which can start and stop all containers
   copy:
     src: docker-control.sh
-    dest: /srv/docker/
+    dest: "{{ dockerall.path }}"
     owner: docker
     group: docker
     mode: '0770'

@@ -52,7 +52,7 @@
     key: "{{ lookup('file', 'mario_sha2.pub') }}"
 - name: Ensure docker directory exists
   file:
-    dest: "/srv/docker"
+    dest: "{{ dockerall.path }}"
     mode: 0775
     owner: "docker"
     group: "docker"

@@ -9,7 +9,7 @@
 # Create mount directory for calibre
 - name: Ensure calibre directory exists
   file:
-    dest: "/mnt/calibre"
+    dest: "{{ nas.mounts.calibre }}"
     mode: 0775
     owner: "{{ nas.userid }}"
     group: "{{ nas.groupid }}"
@@ -19,13 +19,13 @@
 #    become: yes
   ansible.posix.mount:
     src: "{{ nfs_server }}:/volume1/calibre"
-    path: /mnt/calibre
+    path: "{{ nas.mounts.calibre }}"
     state: mounted
     fstype: nfs
 # Create mount directory for backup
 - name: Ensure backup directory exists
   file:
-    dest: "/mnt/backup"
+    dest: "{{ nas.mounts.backup }}"
     mode: 0775
     state: directory
 # Mount backup directory from Synology
@@ -33,13 +33,13 @@
 #    become: yes
   ansible.posix.mount:
     src: "{{ nfs_server }}:/volume1/backup"
-    path: /mnt/backup
+    path: "{{ nas.mounts.backup }}"
     state: mounted
     fstype: nfs
 # Create mount directory for video
 - name: Ensure video directory exists
   file:
-    dest: "/mnt/media/video"
+    dest: "{{ nas.mounts.media }}/video"
     mode: 0775
     state: directory
 # Mount video directory from Synology
@@ -47,13 +47,13 @@
 #    become: yes
   ansible.posix.mount:
     src: "{{ nfs_server }}:/volume1/video"
-    path: /mnt/media/video
+    path: "{{ nas.mounts.media }}/video"
     state: mounted
     fstype: nfs
 # Create mount directory for music
 - name: Ensure music directory exists
   file:
-    dest: "/mnt/media/music"
+    dest: "{{ nas.mounts.media }}/music"
     mode: 0775
     state: directory
 # Mount music directory from Synology
@@ -61,13 +61,13 @@
 #    become: yes
   ansible.posix.mount:
     src: "{{ nfs_server }}:/volume1/music"
-    path: /mnt/media/music
+    path: "{{ nas.mounts.media }}/music"
     state: mounted
     fstype: nfs
 # Create mount directory for paperless-ngx
 - name: Ensure paperless-ngx directory exists
   file:
-    dest: "/mnt/Aktenschrank"
+    dest: "{{ nas.mounts.paperless }}"
     mode: 0775
     owner: "{{ nas.userid }}"
     group: "{{ nas.groupid }}"
@@ -77,6 +77,6 @@
 #    become: yes
   ansible.posix.mount:
     src: "{{ nfs_server }}:/volume1/Aktenschrank"
-    path: /mnt/Aktenschrank
+    path: "{{ nas.mounts.paperless }}"
     state: mounted
     fstype: nfs
