@@ -4,6 +4,10 @@
   "timezone": "Europe/Berlin",
   "schedule": ["before 5am on Saturday"],
   "minimumReleaseAge": "3 days",
+  "dependencyDashboardApproval": false,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "fix",
+  "semanticCommitScope": "deps",
   "customManagers": [
     {
       "customType": "regex",
@@ -122,7 +126,7 @@
     {
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["minor", "patch"],
-      "matchJsonata": ["isBreaking = false"],
+      "matchIsBreaking": false,
       "automerge": true,
       "automergeType": "pr",
       "platformAutomerge": true
@@ -130,16 +134,6 @@
     {
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["major"],
-      "automerge": false
-    },
-    {
-      "matchDepNames": ["ghcr.io/home-assistant/home-assistant"],
-      "matchUpdateTypes": ["patch"],
-      "automerge": true
-    },
-    {
-      "matchDepNames": ["ghcr.io/home-assistant/home-assistant"],
-      "matchUpdateTypes": ["minor", "major"],
       "automerge": false
     }
   ]
