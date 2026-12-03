@@ -11,7 +11,7 @@ services:
     image: ghcr.io/home-assistant/home-assistant:{{ docker.homeassistant }}
     pull_policy: always
     volumes:
-      - /srv/docker/data/homeassistant:/config
+      - {{ dockerall.data_path }}homeassistant:/config
       - /etc/localtime:/etc/localtime:ro
     restart: unless-stopped
     privileged: true

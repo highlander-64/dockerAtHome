@@ -15,3 +15,8 @@ dockerall:
 nas:
   userid: 1027
   groupid: 100
+  mounts:
+    calibre: /mnt/calibre
+    backup: /mnt/backup
+    media: /mnt/media
+    paperless: /mnt/Aktenschrank

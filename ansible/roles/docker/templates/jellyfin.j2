@@ -12,14 +12,14 @@ services:
     image: jellyfin/jellyfin:{{ docker.jellyfin }}
     container_name: jellyfin
     environment:
-      - PUID=1027
+      - PUID={{ dockerall.id }}
       - PGID={{ dockerall.group }}
       - TZ=Europe/London
       - JELLYFIN_PublishedServerURL=http://{{ main.hostname }}/jellyfin
     volumes:
       - {{ dockerall.data_path }}jellyfin-data/config:/config
       - {{ dockerall.data_path }}jellyfin-data/cache:/cache
-      - /mnt/media:/media
+      - {{ nas.mounts.media }}:/media:ro
     labels:
 # Traefik configuration removed. It works fine with browsers, but not with applications.
 #      - traefik.enable=true

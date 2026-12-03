@@ -45,7 +45,7 @@ services:
       - GF_AUTH_ANONYMOUS_ORG_NAME=KDS115
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
     volumes:
-      - /srv/docker/data/monitor/grafana:/var/lib/grafana
+      - {{ dockerall.data_path }}monitor/grafana:/var/lib/grafana
 
   prometheus:
     image: prom/prometheus:{{ docker.prometheus }}
@@ -75,7 +75,7 @@ services:
       - '--storage.tsdb.retention.time=7d'
       - '--web.external-url=http://{{ main.hostname }}/prometheus/'
     volumes:
-      - /srv/docker/data/monitor/prometheus:/prometheus
-      - /srv/docker/data/monitor/prometheus.yml:/etc/prometheus.yml
+      - {{ dockerall.data_path }}monitor/prometheus:/prometheus
+      - {{ dockerall.data_path }}monitor/prometheus.yml:/etc/prometheus.yml
     user:
       {{ dockerall.id }}:{{ dockerall.group }}

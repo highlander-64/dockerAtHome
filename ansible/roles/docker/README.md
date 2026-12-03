@@ -20,13 +20,25 @@ At the end of each run, the role prunes stopped containers, unused images older 
 
 ## Role Variables
 
-Variables, which are used for all playbooks, are stored in group_vars/all/all.yml
-main:  
+Variables used across playbooks are stored in `inventory/group_vars/all/all.yml`.
 
-    hostname:                  - name of target host, e. g. jarvis.fritz.box  
-    docker_id:                 - UserID and group ID of docker user, e. g. 1002:100  
-    docker-compose-files-path: - base path of docker compose files, for each application, the subfolder will be created in this directory, e. g. /srv/docker/docker/  
-    docker-data-path:          - path of your data directory for mounted docker volumes, e. g. /srv/docker/data/
+`main.hostname` is the target's hostname, e. g. `jarvis.fritz.box`.
+
+`dockerall` contains Docker host paths and the default container identity:
+
+    id:                     - UID used by containers that do not access NAS shares, e. g. 1002
+    group:                  - GID used by containers that do not access NAS shares, e. g. 100
+    path:                   - Docker base path, e. g. /srv/docker/
+    compose_files_path:     - base path for Docker Compose files, e. g. /srv/docker/docker/
+    data_path:              - path for data mounted into containers, e. g. /srv/docker/data/
+
+NAS settings are stored under `nas`:
+
+    nas.userid:                - UID used by containers that need access to NAS shares, e. g. 1027
+    nas.groupid:               - GID for NAS-share access, e. g. 100
+    nas.mounts:                - mount paths shared by setup tasks and Docker services
+
+Use `dockerall.id`/`dockerall.group` for containers running as the Docker user. Jellyfin uses this identity even though it reads NAS media; its media mount is explicitly read-only. Use `nas.userid`/`nas.groupid` where NAS ownership is required (currently COPS and Paperless-ngx).
 
 Dedicated variables for this role are:
 

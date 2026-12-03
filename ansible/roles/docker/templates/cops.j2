@@ -13,11 +13,11 @@ services:
     container_name: cops
     environment:
       - PUID={{ nas.userid }}
-      - PGID={{ dockerall.group }}
+      - PGID={{ nas.groupid }}
       - TZ=Europe/London
     volumes:
       - ./local.php:/config/config/local.php
-      - /mnt/calibre:/books
+      - {{ nas.mounts.calibre }}:/books
     labels:
       - traefik.enable=true
       - traefik.http.routers.cops.entryPoints=web

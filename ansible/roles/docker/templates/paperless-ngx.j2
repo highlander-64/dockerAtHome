@@ -55,4 +55,4 @@ services:
       - homepage.widget.url=http://{{ main.hostname }}/paperless
       - homepage.widget.key={{ secret_paperless_ngx.token }}
     networks:
-      - traefik_external
+      - {{ dockerall.external_network }}
