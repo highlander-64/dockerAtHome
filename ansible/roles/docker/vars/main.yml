@@ -17,7 +17,7 @@ docker:
   mealie: v3.32.0
   cadvisor: v0.55.1
   node_exporter: v1.13.1
-  grafana: 13.3.2
+  grafana: 13.4.0
   prometheus: v3.16.0
   traefik: v3.8.1
   wud: 9.10.1
