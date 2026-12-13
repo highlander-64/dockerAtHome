@@ -22,7 +22,7 @@ docker:
   traefik: v3.8.2
   wud: 9.10.1
   socket_proxy: v0.5.0
-  gethomepage: v2.9.1
+  gethomepage: v2.10.0
   jellyfin: 12.2
   valkey: 9.2.2
   paperless_ngx: 3.5.1
