@@ -18,7 +18,7 @@ docker:
   cadvisor: v0.55.1
   node_exporter: v1.13.1
   grafana: 13.4.0
-  prometheus: v3.16.0
+  prometheus: v3.17.0
   traefik: v3.8.2
   wud: 9.10.1
   socket_proxy: v0.5.0
