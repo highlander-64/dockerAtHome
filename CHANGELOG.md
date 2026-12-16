@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.6](https://github.com/highlander-64/dockerAtHome/compare/v0.4.5...v0.4.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* Update renovate.json and set merge type squash ([#71](https://github.com/highlander-64/dockerAtHome/issues/71)) ([83eb728](https://github.com/highlander-64/dockerAtHome/commit/83eb7285d0fc849f98e799a8d491317e455dca77))
+
 ## [0.4.5](https://github.com/highlander-64/dockerAtHome/compare/v0.4.4...v0.4.5) (2026-11-22)
 
 
