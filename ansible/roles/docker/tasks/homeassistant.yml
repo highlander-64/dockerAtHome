@@ -25,11 +25,29 @@
   register: homeassistant_configuration_content
   when: homeassistant_configuration.stat.exists
 
+- name: Remove existing managed reverse proxy block
+  ansible.builtin.blockinfile:
+    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+    marker: "# {mark} Home Assistant trusted reverse proxy"
+    state: absent
+  when: homeassistant_configuration.stat.exists
+
+- name: Re-check Home Assistant configuration
+  ansible.builtin.stat:
+    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+  register: homeassistant_configuration_after_cleanup
+
+- name: Re-read Home Assistant configuration
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+  register: homeassistant_configuration_content_after_cleanup
+  when: homeassistant_configuration_after_cleanup.stat.exists
+
 - name: Determine existing Home Assistant HTTP configuration
   ansible.builtin.set_fact:
     homeassistant_configuration_text: >-
-      {{ (homeassistant_configuration_content.content | b64decode)
-         if homeassistant_configuration.stat.exists
+      {{ (homeassistant_configuration_content_after_cleanup.content | b64decode)
+         if homeassistant_configuration_after_cleanup.stat.exists
          else '' }}
 
 - name: Find existing Home Assistant HTTP section

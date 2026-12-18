@@ -1,5 +1,5 @@
 {% if homeassistant_http_line == '' %}
-{% if not homeassistant_configuration.stat.exists %}
+{% if homeassistant_configuration_text | trim == '' %}
 default_config:
 {% endif %}
 http:
