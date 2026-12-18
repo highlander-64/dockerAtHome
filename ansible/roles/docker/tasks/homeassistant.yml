@@ -19,79 +19,89 @@
     path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
   register: homeassistant_configuration
 
-- name: Read Home Assistant configuration
-  ansible.builtin.slurp:
-    src: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
-  register: homeassistant_configuration_content
-  when: homeassistant_configuration.stat.exists
-
-- name: Remove existing managed reverse proxy block
+- name: Remove managed reverse proxy YAML block
   ansible.builtin.blockinfile:
     path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
     marker: "# {mark} Home Assistant trusted reverse proxy"
     state: absent
   when: homeassistant_configuration.stat.exists
 
-- name: Re-check Home Assistant configuration
-  ansible.builtin.stat:
-    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
-  register: homeassistant_configuration_after_cleanup
-
-- name: Re-read Home Assistant configuration
-  ansible.builtin.slurp:
-    src: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
-  register: homeassistant_configuration_content_after_cleanup
-  when: homeassistant_configuration_after_cleanup.stat.exists
-
-- name: Determine existing Home Assistant HTTP configuration
-  ansible.builtin.set_fact:
-    homeassistant_configuration_text: >-
-      {{ (homeassistant_configuration_content_after_cleanup.content | b64decode)
-         if homeassistant_configuration_after_cleanup.stat.exists
-         else '' }}
-
-- name: Find existing Home Assistant HTTP section
-  ansible.builtin.set_fact:
-    homeassistant_http_line: >-
-      {{ homeassistant_configuration_text
-         | regex_search('(?m)^http:.*$', multiline=True) | default('', true) }}
-
-- name: Verify Home Assistant HTTP configuration can be extended
-  ansible.builtin.assert:
-    that:
-      - homeassistant_http_line == '' or homeassistant_http_line is regex('^http:\\s*$')
-    fail_msg: >-
-      configuration.yaml contains a non-bare http: entry.
-      Add use_x_forwarded_for and trusted_proxies to the existing HTTP configuration manually.
-
-- name: Configure trusted reverse proxy
-  ansible.builtin.blockinfile:
-    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
-    create: true
-    insertafter: "^http:"
-    marker: "# {mark} Home Assistant trusted reverse proxy"
-    block: "{{ lookup('template', 'homeassistant-proxy.j2') }}"
+- name: Copy homeassistant compose file
+  ansible.builtin.template:
+    src: homeassistant.j2
+    dest: "{{ dockerall.compose_files_path }}homeassistant/docker-compose.yaml"
     owner: docker
     group: docker
     mode: '0644'
-- name: Configure homeassistant and ensure its containers are running
-  block:
-    - name: Copy homeassistant compose file
-      template:
-        src: homeassistant.j2
-        dest: "{{ dockerall.compose_files_path }}homeassistant/docker-compose.yaml"
-        owner: docker
-        group: docker
-        mode: '0644'
 
-    - name: Ensure homeassistant containers are running
-      community.docker.docker_compose_v2:
-        project_src: "{{ dockerall.compose_files_path }}homeassistant"
-        state: present
+- name: Start Home Assistant to initialize HTTP storage
+  community.docker.docker_compose_v2:
+    project_src: "{{ dockerall.compose_files_path }}homeassistant"
+    state: present
 
-    - name: Restart Home Assistant to load proxy configuration
-      community.docker.docker_compose_v2:
-        project_src: "{{ dockerall.compose_files_path }}homeassistant"
-        services:
-          - homeassistant
-        state: restarted
+- name: Check Home Assistant HTTP storage
+  ansible.builtin.stat:
+    path: "{{ dockerall.data_path }}homeassistant/.storage/http"
+  register: homeassistant_http_storage
+  retries: 24
+  delay: 5
+  until: homeassistant_http_storage.stat.exists
+
+- name: Read Home Assistant HTTP storage
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}homeassistant/.storage/http"
+  register: homeassistant_http_storage_content
+  when: homeassistant_http_storage.stat.exists
+
+- name: Parse Home Assistant HTTP storage
+  ansible.builtin.set_fact:
+    homeassistant_http_store: "{{ homeassistant_http_storage_content.content | b64decode | from_json }}"
+  when: homeassistant_http_storage.stat.exists
+
+- name: Build updated Home Assistant HTTP storage
+  ansible.builtin.set_fact:
+    homeassistant_http_store_updated: >-
+      {{
+        homeassistant_http_store
+        | combine(
+            {
+              'data': {
+                'stable': homeassistant_http_store.data.stable
+                | combine(
+                    {
+                      'use_x_forwarded_for': true,
+                      'trusted_proxies': homeassistant.trusted_proxies
+                    }
+                  )
+              }
+            },
+            recursive=true
+          )
+      }}
+  when: homeassistant_http_storage.stat.exists
+
+- name: Verify Home Assistant HTTP storage exists
+  ansible.builtin.assert:
+    that:
+      - homeassistant_http_storage.stat.exists
+    fail_msg: >-
+      Home Assistant HTTP storage is missing. Start Home Assistant once before
+      deploying the reverse proxy configuration.
+
+- name: Stop Home Assistant before updating HTTP storage
+  community.docker.docker_compose_v2:
+    project_src: "{{ dockerall.compose_files_path }}homeassistant"
+    state: stopped
+
+- name: Configure trusted reverse proxy in HTTP storage
+  ansible.builtin.copy:
+    content: "{{ homeassistant_http_store_updated | to_nice_json }}\n"
+    dest: "{{ dockerall.data_path }}homeassistant/.storage/http"
+    owner: root
+    group: root
+    mode: '0600'
+
+- name: Start Home Assistant with proxy configuration
+  community.docker.docker_compose_v2:
+    project_src: "{{ dockerall.compose_files_path }}homeassistant"
+    state: present
