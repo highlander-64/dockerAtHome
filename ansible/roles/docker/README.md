@@ -6,7 +6,7 @@ Installation and update of different applications based on docker using docker c
 
 ## Requirements
 
-Ansible is installed on a Raspberry Pi. Secrets are encrypted with Ansible Vault using a password file. This is not recommended, if you are running your environment not on a trusted local network!
+Ansible is installed on a Raspberry Pi. Secrets are encrypted with SOPS and age.
 
 Install the required Docker collection on the Ansible control node:
 
@@ -82,10 +82,6 @@ gethomepage:
 Run the playbook in dry-run mode
 
     ansible-playbook playbooks/docker.yml --check
-
-Run the playbook with vault password
-
-    ansible-playbook playbooks/docker.yml --vault-password-file <path to password file>
 
 ## License
 
