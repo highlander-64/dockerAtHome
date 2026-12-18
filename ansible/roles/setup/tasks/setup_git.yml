@@ -35,6 +35,7 @@
     status_code: 200
     headers:
       Accept: application/vnd.github+json
+  check_mode: false
   register: sops_latest_release
 
 - name: Determine the latest SOPS version
