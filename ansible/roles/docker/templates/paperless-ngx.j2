@@ -36,23 +36,24 @@ services:
       PAPERLESS_ADMIN_USER: {{ secret_paperless_ngx.admin_user }}
       PAPERLESS_ADMIN_PASSWORD: {{ secret_paperless_ngx.admin_password }}
       PAPERLESS_OCR_LANGUAGE: deu
-      PAPERLESS_FORCE_SCRIPT_NAME: /paperless
-      PAPERLESS_STATIC_URL: /paperless/static/
+      PAPERLESS_URL: https://{{ main.subdomains.paperless }}.{{ docker_domain }}
       USERMAP_UID: {{ nas.userid }}
       USERMAP_GID: {{ nas.groupid }}
     labels:
       - traefik.enable=true
-      - traefik.http.routers.paperless.entryPoints=web
-      - traefik.http.routers.paperless.rule=host(`{{ main.hostname }}`) && PathPrefix(`/paperless`)
+      - traefik.http.routers.paperless.entryPoints=websecure
+      - traefik.http.routers.paperless.rule=Host(`{{ main.subdomains.paperless }}.{{ docker_domain }}`)
+      - traefik.http.routers.paperless.tls=true
+      - traefik.http.routers.paperless.tls.certresolver=letsencrypt
       - traefik.http.services.paperless.loadbalancer.server.port=8000
       - homepage.group=Haus
       - homepage.icon=paperless-ngx.png
       - homepage.name=Paperless-ngx
-      - homepage.href=http://{{ main.hostname }}/paperless
+      - homepage.href=https://{{ main.subdomains.paperless }}.{{ docker_domain }}
       - homepage.description=Aktenschrank
       - homepage.showStats=false
       - homepage.widget.type=paperlessngx
-      - homepage.widget.url=http://{{ main.hostname }}/paperless
+      - homepage.widget.url=https://{{ main.subdomains.paperless }}.{{ docker_domain }}
       - homepage.widget.key={{ secret_paperless_ngx.token }}
     networks:
       - {{ dockerall.external_network }}

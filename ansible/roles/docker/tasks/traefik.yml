@@ -2,10 +2,13 @@
 # task to setup traefik
 - name: Create traefik directory
   ansible.builtin.file:
-    path: "{{ dockerall.compose_files_path }}traefik"
+    path: "{{ item }}"
     state: directory
     owner: docker
     group: docker
+  loop:
+    - "{{ dockerall.compose_files_path }}traefik"
+    - "{{ dockerall.data_path }}traefik/acme"
 
 - name: Configure traefik and ensure its containers are running
   block:

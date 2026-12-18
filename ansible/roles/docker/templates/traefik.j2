@@ -39,32 +39,27 @@ services:
     labels:
       # Enable traefik for this container
       - traefik.enable=true
-      # Enable prometheus metrics with PathPrefix
-      # Unsecure configuration, don't use it in public environment
-      - traefik.http.routers.metrics.entryPoints=web
-      - traefik.http.routers.metrics.rule=Host(`{{ main.hostname }}`) && PathPrefix(`/traefik/metrics`)
-      - traefik.http.routers.metrics.middlewares=metrics-stripprefix
+      # Enable prometheus metrics
+      - traefik.http.routers.metrics.entryPoints=websecure
+      - traefik.http.routers.metrics.rule=Host(`{{ main.subdomains.metrics }}.{{ docker_domain }}`)
+      - traefik.http.routers.metrics.tls=true
+      - traefik.http.routers.metrics.tls.certresolver=letsencrypt
       - traefik.http.routers.metrics.service=prometheus@internal
-      - traefik.http.middlewares.metrics-stripprefix.stripprefix.prefixes=/traefik
       - traefik.http.services.metricsservice.loadbalancer.server.port=8082
       # Enable traefik dashboard and api
-      # Unsecure configuration, don't use it in public environment
-      - traefik.http.routers.dashboard.entryPoints=web
-      - traefik.http.routers.dashboard.rule=Host(`{{ main.hostname }}`) && (PathPrefix(`/traefik/dashboard`) || PathPrefix(`/api`))
-      - traefik.http.routers.dashboard.middlewares=dashboard-add-slash,dashboard-stripprefix
+      - traefik.http.routers.dashboard.entryPoints=websecure
+      - traefik.http.routers.dashboard.rule=Host(`{{ main.subdomains.traefik }}.{{ docker_domain }}`)
+      - traefik.http.routers.dashboard.tls=true
+      - traefik.http.routers.dashboard.tls.certresolver=letsencrypt
       - traefik.http.routers.dashboard.service=api@internal
-      - "traefik.http.middlewares.dashboard-add-slash.redirectregex.regex=^(https?://[^/]+/traefik/dashboard)(\\?.*)?$$"
-      - "traefik.http.middlewares.dashboard-add-slash.redirectregex.replacement=$${1}/$${2}"
-      - traefik.http.middlewares.dashboard-add-slash.redirectregex.permanent=true
-      - traefik.http.middlewares.dashboard-stripprefix.stripprefix.prefixes=/traefik
       - homepage.group=Administration
       - homepage.icon=traefik.png
       - homepage.name=Traefik
-      - homepage.href=http://{{ main.hostname }}/traefik/dashboard/
+      - homepage.href=https://{{ main.subdomains.traefik }}.{{ docker_domain }}/dashboard/
       - homepage.description=Reverse proxy
       - homepage.showStats=false
       - homepage.widget.type=traefik
-      - homepage.widget.url=http://jarvis.fritz.box
+      - homepage.widget.url=https://{{ main.subdomains.traefik }}.{{ docker_domain }}
     command:
       - --api=true
       - --api.dashboard=true
@@ -76,10 +71,16 @@ services:
       - --providers.docker.endpoint=tcp://docker-socket-proxy:2375
       - --providers.docker.network={{ dockerall.internal_network }}
       - --providers.docker.exposedByDefault=false
-      - --providers.file.directory=/certs
-      - --providers.file.watch=true
       - --entryPoints.web.address=:80
+      - --entryPoints.web.http.redirections.entryPoint.to=websecure
+      - --entryPoints.web.http.redirections.entryPoint.scheme=https
+      - --entryPoints.websecure.address=:443
       - --entryPoints.metrics.address=:8082
+      - --certificatesresolvers.letsencrypt.acme.email={{ main.acme_email }}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge=true
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=duckdns
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
 
     restart: always
     healthcheck:
@@ -93,5 +94,8 @@ services:
       - {{ dockerall.internal_network }}
     ports:
       - "80:80" # The HTTP port
-#    volumes:
-#      - /var/run/docker.sock:/var/run/docker.sock:ro # So that Traefik can listen to the Docker events
+      - "443:443" # The HTTPS port
+    volumes:
+      - {{ dockerall.data_path }}traefik/acme:/letsencrypt
+    environment:
+      - DUCKDNS_TOKEN={{ secret_duckdns.token }}

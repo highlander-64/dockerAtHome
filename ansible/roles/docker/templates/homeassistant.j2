@@ -23,9 +23,16 @@ services:
       retries: 3
       start_period: 60s
     labels:
+      - traefik.enable=true
+      - traefik.http.routers.homeassistant.entryPoints=websecure
+      - traefik.http.routers.homeassistant.rule=Host(`{{ main.subdomains.homeassistant }}.{{ docker_domain }}`)
+      - traefik.http.routers.homeassistant.tls=true
+      - traefik.http.routers.homeassistant.tls.certresolver=letsencrypt
+      - traefik.http.routers.homeassistant.service=homeassistant
+      - traefik.http.services.homeassistant.loadbalancer.server.url=http://{{ main.hostname }}:8123
       - homepage.group=Haus
       - homepage.icon=home-assistant.png
       - homepage.name=Home Assistant
-      - homepage.href=http://{{ main.hostname }}:8123
+      - homepage.href=https://{{ main.subdomains.homeassistant }}.{{ docker_domain }}
       - homepage.description=Der ulitmative Smart Home Assistent
       - homepage.showStats=false

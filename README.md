@@ -136,7 +136,22 @@ This installs Docker, configures NFS mounts, sets hostnames, and prepares the gi
 ansible-playbook ansible/playbooks/docker.yml
 ```
 
-This deploys all containers defined in the `docker` role using the `community.docker` Ansible collection. Failed service deployments do not prevent the remaining services from being processed, but the playbook exits with a failure if any Docker task fails.
+This deploys the containers selected by `docker_container_selection` using the `community.docker` Ansible collection. Docker hosts use the full default selection; the playground host can override it with a smaller list. Failed service deployments do not prevent the remaining services from being processed, but the playbook exits with a failure if any Docker task fails.
+
+Traefik obtains certificates with Let's Encrypt through the DuckDNS DNS challenge. Configure `main.domain`, `main.acme_email`, and each application in `main.subdomains` in `ansible/inventory/group_vars/all/all.yml`. Set `docker_domain_override` per host when that host has a separate DuckDNS domain, as configured for the playground. Store the DuckDNS token as `secret_duckdns.token` in the encrypted SOPS file. The DNS challenge does not require public ports or a public IP.
+
+For local-only access, configure the Heimnetz-DNS or router so every configured subdomain resolves to the private Docker host IP (`192.168.10.51` for Jarvis and `192.168.10.50` for the playground). The ACME TXT records are managed by Traefik through the DuckDNS API; this is separate from the local A-record mapping used by clients.
+
+The Fritzbox DNS-Rebind-Schutz must be disabled for both DuckDNS domains. Otherwise the Fritzbox can reject the public DuckDNS name when it resolves to a private IP address. Provider DNS servers may enforce the same protection; if the domains are not reachable, switch the client or router to public DNS servers such as `1.1.1.1` and `8.8.8.8`.
+
+Test the local DNS resolution before opening the applications:
+
+```bash
+nslookup traefik.schwanennest.duckdns.org
+nslookup traefik.jarvis-playground.duckdns.org
+```
+
+The output should contain the corresponding private Docker host IP (`192.168.10.51` or `192.168.10.50`). If `nslookup` returns no address, an NXDOMAIN response, or a public address, check the router DNS settings, DNS-Rebind-Schutz and the DNS servers used by the client. The public DNS servers `1.1.1.1` and `8.8.8.8` can be used to verify that the provider DNS is the cause.
 
 ## Maintenance
 
@@ -260,7 +275,7 @@ Replace `<ANSIBLE_SERVER>` with the hostname or IP address of the Ansible server
 
 ## Security Notes
 
-- The environment is **not exposed to the internet**. All services are only reachable within the local home network via Traefik.
+- Application hostnames are protected by Let's Encrypt certificates and HTTP-to-HTTPS redirects through Traefik. The services are intended for local Heimnetz access only; do not publish ports 80/443 through NAT or the router firewall.
 - Sensitive credentials are encrypted with SOPS and age.
 - SSH access relies on **key-based authentication only**.
 

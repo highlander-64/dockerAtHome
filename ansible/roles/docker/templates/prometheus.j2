@@ -26,9 +26,10 @@ scrape_configs:
 ### Prometheus
 
   - job_name: prometheus
-    metrics_path: /prometheus/metrics
+    scheme: https
+    metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.hostname }}']
+      - targets: ['{{ main.subdomains.prometheus }}.{{ docker_domain }}']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -36,9 +37,10 @@ scrape_configs:
 ## Reverse proxy monitoring
 
   - job_name: traefik
-    metrics_path: /traefik/metrics
+    scheme: https
+    metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.hostname }}']
+      - targets: ['{{ main.subdomains.metrics }}.{{ docker_domain }}']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -46,9 +48,10 @@ scrape_configs:
 ### cAdvisor
 
   - job_name: cadvisor
-    metrics_path: /cadvisor/metrics
+    scheme: https
+    metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.hostname }}']
+      - targets: ['{{ main.subdomains.cadvisor }}.{{ docker_domain }}']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -56,9 +59,10 @@ scrape_configs:
 ### node-exporter
 
   - job_name: node-exporter
-    metrics_path: /node-exporter/metrics
+    scheme: https
+    metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.hostname }}']
+      - targets: ['{{ main.subdomains.node_exporter }}.{{ docker_domain }}']
         labels:
           node: 'jarvis'
           group: 'kds115'

@@ -2,6 +2,22 @@
 
 main:
   hostname: jarvis.fritz.box
+  domain: schwanennest.duckdns.org
+  acme_email: lafontana@web.de
+  subdomains:
+    traefik: traefik
+    metrics: metrics
+    cops: cops
+    homepage: home
+    jellyfin: jellyfin
+    mealie: mealie
+    wud: wud
+    grafana: monitor
+    prometheus: prometheus
+    cadvisor: cadvisor
+    node_exporter: node-exporter
+    paperless: paperless
+    homeassistant: homeassistant
 
 dockerall:
   id: 1002

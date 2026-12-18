@@ -1,6 +1,9 @@
 ---
 # vars file for docker
 
+# Host-specific DuckDNS domain; falls back to the shared domain.
+docker_domain: "{{ hostvars[inventory_hostname]['docker_domain_override'] | default(main.domain) }}"
+
 backup:
   backup_path: "{{ nas.mounts.backup }}/docker"
   backup_filename: docker-backup.sh
