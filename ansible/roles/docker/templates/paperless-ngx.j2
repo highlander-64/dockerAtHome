@@ -44,7 +44,6 @@ services:
       - traefik.http.routers.paperless.entryPoints=websecure
       - traefik.http.routers.paperless.rule=Host(`{{ main.subdomains.paperless }}.{{ docker_domain }}`)
       - traefik.http.routers.paperless.tls=true
-      - traefik.http.routers.paperless.tls.certresolver=letsencrypt
       - traefik.http.services.paperless.loadbalancer.server.port=8000
       - homepage.group=Haus
       - homepage.icon=paperless-ngx.png

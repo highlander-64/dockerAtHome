@@ -18,7 +18,6 @@ services:
       - traefik.http.routers.cadvisor.entrypoints=websecure
       - traefik.http.routers.cadvisor.rule=Host(`{{ main.subdomains.cadvisor }}.{{ docker_domain }}`)
       - traefik.http.routers.cadvisor.tls=true
-      - traefik.http.routers.cadvisor.tls.certresolver=letsencrypt
       - traefik.http.routers.cadvisor.priority=20
       - traefik.http.routers.cadvisor.service=cadvisor
       - traefik.http.services.cadvisor.loadbalancer.server.port=8080
@@ -40,7 +39,6 @@ services:
       - traefik.http.routers.node-exporter.entrypoints=websecure
       - traefik.http.routers.node-exporter.rule=Host(`{{ main.subdomains.node_exporter }}.{{ docker_domain }}`)
       - traefik.http.routers.node-exporter.tls=true
-      - traefik.http.routers.node-exporter.tls.certresolver=letsencrypt
       - traefik.http.services.node-exporter.loadbalancer.server.port=9100
     networks:
       - {{ dockerall.external_network }}

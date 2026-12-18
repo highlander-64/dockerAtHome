@@ -39,18 +39,18 @@ services:
     labels:
       # Enable traefik for this container
       - traefik.enable=true
+      - traefik.tls.stores.default.defaultgeneratedcert.resolver=letsencrypt
+      - traefik.tls.stores.default.defaultgeneratedcert.domain.main=*.{{ docker_domain }}
       # Enable prometheus metrics
       - traefik.http.routers.metrics.entryPoints=websecure
       - traefik.http.routers.metrics.rule=Host(`{{ main.subdomains.metrics }}.{{ docker_domain }}`)
       - traefik.http.routers.metrics.tls=true
-      - traefik.http.routers.metrics.tls.certresolver=letsencrypt
       - traefik.http.routers.metrics.service=prometheus@internal
       - traefik.http.services.metricsservice.loadbalancer.server.port=8082
       # Enable traefik dashboard and api
       - traefik.http.routers.dashboard.entryPoints=websecure
       - traefik.http.routers.dashboard.rule=Host(`{{ main.subdomains.traefik }}.{{ docker_domain }}`)
       - traefik.http.routers.dashboard.tls=true
-      - traefik.http.routers.dashboard.tls.certresolver=letsencrypt
       - traefik.http.routers.dashboard.service=api@internal
       - homepage.group=Administration
       - homepage.icon=traefik.png

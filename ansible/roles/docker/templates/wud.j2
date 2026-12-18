@@ -29,7 +29,6 @@ services:
       - traefik.http.routers.wud.entryPoints=websecure
       - traefik.http.routers.wud.rule=Host(`{{ main.subdomains.wud }}.{{ docker_domain }}`)
       - traefik.http.routers.wud.tls=true
-      - traefik.http.routers.wud.tls.certresolver=letsencrypt
       - traefik.http.routers.wud.service=wud
       - traefik.http.services.wud.loadbalancer.server.port=3000
       - homepage.group=Werkzeug

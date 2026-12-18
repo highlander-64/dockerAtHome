@@ -138,7 +138,9 @@ ansible-playbook ansible/playbooks/docker.yml
 
 This deploys the containers selected by `docker_container_selection` using the `community.docker` Ansible collection. Docker hosts use the full default selection; the playground host can override it with a smaller list. Failed service deployments do not prevent the remaining services from being processed, but the playbook exits with a failure if any Docker task fails.
 
-Traefik obtains certificates with Let's Encrypt through the DuckDNS DNS challenge. Configure `main.domain`, `main.acme_email`, and each application in `main.subdomains` in `ansible/inventory/group_vars/all/all.yml`. Set `docker_domain_override` per host when that host has a separate DuckDNS domain, as configured for the playground. Store the DuckDNS token as `secret_duckdns.token` in the encrypted SOPS file. The DNS challenge does not require public ports or a public IP.
+Traefik obtains wildcard certificates with Let's Encrypt through the DuckDNS DNS challenge. Configure `main.domain`, `main.acme_email`, and each application in `main.subdomains` in `ansible/inventory/group_vars/all/all.yml`. Set `docker_domain_override` per host when that host has a separate DuckDNS domain, as configured for the playground. Store the DuckDNS token as `secret_duckdns.token` in the encrypted SOPS file. The DNS challenge does not require public ports or a public IP.
+
+The wildcard certificate covers `*.schwanennest.duckdns.org` or `*.jarvis-playground.duckdns.org`, depending on the host. DuckDNS supports the ACME challenge only at the DuckDNS domain level, not at nested names such as `_acme-challenge.wud.jarvis-playground.duckdns.org`. The wildcard certificate therefore avoids an exact per-subdomain certificate request that DuckDNS cannot publish.
 
 For local-only access, configure the Heimnetz-DNS or router so every configured subdomain resolves to the private Docker host IP (`192.168.10.51` for Jarvis and `192.168.10.50` for the playground). The ACME TXT records are managed by Traefik through the DuckDNS API; this is separate from the local A-record mapping used by clients.
 
