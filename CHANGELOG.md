@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/highlander-64/dockerAtHome/compare/v1.0.1...v1.0.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* Set proxy for HomeAssistant and rename organization of Grafana ([#87](https://github.com/highlander-64/dockerAtHome/issues/87)) ([69f03d2](https://github.com/highlander-64/dockerAtHome/commit/69f03d29fc2fc939e80b5d8684d0b038575f3de0))
+
 ## [1.0.1](https://github.com/highlander-64/dockerAtHome/compare/v1.0.0...v1.0.1) (2026-12-18)
 
 
