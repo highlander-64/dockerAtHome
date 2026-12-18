@@ -35,6 +35,41 @@
         project_src: "{{ dockerall.compose_files_path }}monitor"
         state: present
 
+    - name: Read current Grafana organization
+      ansible.builtin.uri:
+        url: "https://{{ main.subdomains.grafana }}.{{ docker_domain }}/api/org/"
+        method: GET
+        return_content: true
+        status_code: 200
+        force_basic_auth: true
+        url_username: admin
+        url_password: admin
+        headers:
+          Accept: application/json
+      register: grafana_current_org
+      retries: 12
+      delay: 5
+      until: grafana_current_org.status == 200
+      changed_when: false
+      no_log: true
+
+    - name: Rename Grafana organization
+      ansible.builtin.uri:
+        url: "https://{{ main.subdomains.grafana }}.{{ docker_domain }}/api/org"
+        method: PUT
+        body_format: json
+        body:
+          name: "{{ monitor.grafana_org_name }}"
+        status_code: 200
+        force_basic_auth: true
+        url_username: admin
+        url_password: admin
+        headers:
+          Accept: application/json
+      when: grafana_current_org.json.name != monitor.grafana_org_name
+      changed_when: true
+      no_log: true
+
     - name: Restart Prometheus when its configuration changes
       community.docker.docker_compose_v2:
         project_src: "{{ dockerall.compose_files_path }}monitor"

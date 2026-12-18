@@ -42,7 +42,7 @@ services:
       - GF_SERVER_ROOT_URL=https://{{ main.subdomains.grafana }}.{{ docker_domain }}
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_AUTH_ANONYMOUS_ENABLED=true
-      - GF_AUTH_ANONYMOUS_ORG_NAME=KDS115
+      - GF_AUTH_ANONYMOUS_ORG_NAME={{ monitor.grafana_org_name }}
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
     volumes:
       - {{ dockerall.data_path }}monitor/grafana:/var/lib/grafana

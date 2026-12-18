@@ -1,0 +1,11 @@
+{% if homeassistant_http_line == '' %}
+{% if not homeassistant_configuration.stat.exists %}
+default_config:
+{% endif %}
+http:
+{% endif %}
+  use_x_forwarded_for: true
+  trusted_proxies:
+{% for trusted_proxy in homeassistant.trusted_proxies %}
+    - {{ trusted_proxy }}
+{% endfor %}

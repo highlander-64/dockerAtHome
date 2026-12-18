@@ -14,6 +14,50 @@
     owner: docker
     group: docker
 
+- name: Check Home Assistant configuration
+  ansible.builtin.stat:
+    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+  register: homeassistant_configuration
+
+- name: Read Home Assistant configuration
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+  register: homeassistant_configuration_content
+  when: homeassistant_configuration.stat.exists
+
+- name: Determine existing Home Assistant HTTP configuration
+  ansible.builtin.set_fact:
+    homeassistant_configuration_text: >-
+      {{ (homeassistant_configuration_content.content | b64decode)
+         if homeassistant_configuration.stat.exists
+         else '' }}
+
+- name: Find existing Home Assistant HTTP section
+  ansible.builtin.set_fact:
+    homeassistant_http_line: >-
+      {{ homeassistant_configuration_text
+         | regex_search('(?m)^http:.*$', multiline=True) | default('', true) }}
+
+- name: Verify Home Assistant HTTP configuration can be extended
+  ansible.builtin.assert:
+    that:
+      - homeassistant_http_line == '' or homeassistant_http_line is regex('^http:\\s*$')
+    fail_msg: >-
+      configuration.yaml contains a non-bare http: entry.
+      Add use_x_forwarded_for and trusted_proxies to the existing HTTP configuration manually.
+
+- name: Configure trusted reverse proxy
+  ansible.builtin.blockinfile:
+    path: "{{ dockerall.data_path }}homeassistant/configuration.yaml"
+    create: true
+    insertafter: "^http:"
+    marker: "# {mark} Home Assistant trusted reverse proxy"
+    block: "{{ lookup('template', 'homeassistant-proxy.j2') }}"
+    owner: docker
+    group: docker
+    mode: '0644'
+  register: homeassistant_proxy_config
+
 - name: Configure homeassistant and ensure its containers are running
   block:
     - name: Copy homeassistant compose file
@@ -28,3 +72,11 @@
       community.docker.docker_compose_v2:
         project_src: "{{ dockerall.compose_files_path }}homeassistant"
         state: present
+
+    - name: Restart Home Assistant after proxy configuration change
+      community.docker.docker_compose_v2:
+        project_src: "{{ dockerall.compose_files_path }}homeassistant"
+        services:
+          - homeassistant
+        state: restarted
+      when: homeassistant_proxy_config.changed

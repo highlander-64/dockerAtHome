@@ -51,6 +51,8 @@ gethomepage:
     - { src: gethomepage-bookmarks.j2, dest: "{{ dockerall.data_path }}gethomepage-data/bookmarks.yaml" }
 
 homeassistant:
+  trusted_proxies:
+    - 172.19.0.0/16
   templates:
     - { src: homeassistant.j2, dest: "{{ dockerall.compose_files_path }}homeassistant/docker-compose.yaml" }
 
@@ -67,6 +69,7 @@ monitor_clients:
     - { src: monitor_clients.j2, dest: "{{ dockerall.compose_files_path }}monitor_clients/docker-compose.yaml" }
 
 monitor:
+  grafana_org_name: KDS115
   templates:
     - { src: monitor.j2, dest: "{{ dockerall.compose_files_path }}monitor/docker-compose.yaml" }
     - { src: prometheus.j2, dest: "{{ dockerall.data_path }}monitor/prometheus.yml" }
