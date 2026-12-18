@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/highlander-64/dockerAtHome/compare/v1.0.3...v1.0.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* Fix homeassistant proxy setting for newer version &gt; 2026.8 ([#92](https://github.com/highlander-64/dockerAtHome/issues/92)) ([5e0f67c](https://github.com/highlander-64/dockerAtHome/commit/5e0f67cc3335b0e2b323e93f4edde86b63dca95e))
+
 ## [1.0.3](https://github.com/highlander-64/dockerAtHome/compare/v1.0.2...v1.0.3) (2026-12-18)
 
 
