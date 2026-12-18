@@ -56,8 +56,6 @@
     owner: docker
     group: docker
     mode: '0644'
-  register: homeassistant_proxy_config
-
 - name: Configure homeassistant and ensure its containers are running
   block:
     - name: Copy homeassistant compose file
@@ -73,10 +71,9 @@
         project_src: "{{ dockerall.compose_files_path }}homeassistant"
         state: present
 
-    - name: Restart Home Assistant after proxy configuration change
+    - name: Restart Home Assistant to load proxy configuration
       community.docker.docker_compose_v2:
         project_src: "{{ dockerall.compose_files_path }}homeassistant"
         services:
           - homeassistant
         state: restarted
-      when: homeassistant_proxy_config.changed
