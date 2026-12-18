@@ -1,3 +1,7 @@
 # **/ansible/roles/docker/vars/main.yml
 .DS_Store
 /test/https/.env
+
+# SOPS Easy Edit temporary plaintext copies
+**/*.sops.tmp.yml
+**/*.sops.tmp.yaml
