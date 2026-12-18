@@ -182,7 +182,7 @@ Renovate updates and merges version changes in Git. The setup role also configur
 
 ### Automated releases with Release Please
 
-The workflow `.github/workflows/release.yml` runs Release Please when changes are pushed to `main`. It creates or updates a release pull request; merging that PR creates the GitHub release and tag. The PR is not automatically merged.
+The workflow `.github/workflows/release.yml` runs Release Please when changes are pushed to `main`. It creates or updates a release pull request. `.github/workflows/auto-release.yml` recognizes release pull requests from the Release Please bot and enables auto-merge with squash. After all required checks succeed and branch protection is satisfied, GitHub merges the PR automatically; merging that PR creates the GitHub release and tag.
 
 The workflow authenticates with a GitHub App and creates a short-lived installation token for each run. The App must be installed for this repository and have **Contents**, **Issues**, and **Pull requests** set to **Read and write**. The workflow uses these repository-level Actions entries under **Settings → Secrets and variables → Actions**:
 
