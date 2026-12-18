@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0](https://github.com/highlander-64/dockerAtHome/compare/v0.4.8...v1.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* migrate Docker services to HTTPS subdomains ([#81](https://github.com/highlander-64/dockerAtHome/issues/81))
+
+### Features
+
+* migrate Docker services to HTTPS subdomains ([#81](https://github.com/highlander-64/dockerAtHome/issues/81)) ([de71f64](https://github.com/highlander-64/dockerAtHome/commit/de71f64f40eae7a7a49105e6b02338926271bff9))
+
+
+### Bug Fixes
+
+* Switch to wildcard certificate ([#83](https://github.com/highlander-64/dockerAtHome/issues/83)) ([55e1be3](https://github.com/highlander-64/dockerAtHome/commit/55e1be3683bb2bd4384ab9d228e1bb8db2922e6a))
+
 ## [0.4.8](https://github.com/highlander-64/dockerAtHome/compare/v0.4.7...v0.4.8) (2026-12-18)
 
 
