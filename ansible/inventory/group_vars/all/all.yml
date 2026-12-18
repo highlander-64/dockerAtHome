@@ -9,15 +9,15 @@ main:
     metrics: metrics
     cops: cops
     homepage: home
-    jellyfin: jellyfin
-    mealie: mealie
+    jellyfin: medien
+    mealie: rezepte
     wud: wud
     grafana: monitor
     prometheus: prometheus
     cadvisor: cadvisor
     node_exporter: node-exporter
-    paperless: paperless
-    homeassistant: homeassistant
+    paperless: dokumente
+    homeassistant: ha
 
 dockerall:
   id: 1002
