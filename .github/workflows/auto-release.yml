@@ -1,6 +1,6 @@
 name: Auto merge Release Please PR
 
-on:
+"on":
   pull_request_target:
     types:
       - opened
@@ -13,7 +13,10 @@ permissions:
 
 jobs:
   auto-merge:
-    if: "${{ github.event.pull_request.user.login == 'dockerathome-release-bot[bot]' && startsWith(github.event.pull_request.title, 'chore(main): release ') }}"
+    if: >-
+      ${{ github.event.pull_request.user.login ==
+      'dockerathome-release-bot[bot]' &&
+      startsWith(github.event.pull_request.title, 'chore(main): release ') }}
     runs-on: ubuntu-latest
     steps:
       - name: Create GitHub App token
