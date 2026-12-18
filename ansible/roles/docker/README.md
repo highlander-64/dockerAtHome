@@ -24,6 +24,18 @@ Variables used across playbooks are stored in `inventory/group_vars/all/all.yml`
 
 `main.hostname` is the target's hostname, e. g. `jarvis.fritz.box`.
 
+`main.domain` is the public DuckDNS base domain, e. g. `schwanennest.duckdns.org`.
+
+`docker_domain_override` is an optional host variable for a Docker host with a separate DuckDNS domain. The playground sets it to `jarvis-playground.duckdns.org`; hosts without this override use `main.domain`.
+
+`main.acme_email` is used for Let's Encrypt registration.
+
+`main.subdomains` contains one hostname label per application. Traefik combines each label with `main.domain`, routes HTTPS traffic to the selected service, and requests a certificate through the `letsencrypt` ACME DNS resolver.
+
+`secret_duckdns.token` is the DuckDNS API token stored in `inventory/group_vars/all/secrets.sops.yml`. It is passed to Traefik as `DUCKDNS_TOKEN` for the ACME DNS challenge.
+
+For local-only access, configure the Heimnetz-DNS or router to map every configured subdomain to the private Docker host IP. No public IP, port forwarding, or public HTTP challenge is needed.
+
 `dockerall` contains Docker host paths and the default container identity:
 
     id:                     - UID used by containers that do not access NAS shares, e. g. 1002
@@ -41,6 +53,12 @@ NAS settings are stored under `nas`:
 Use `dockerall.id`/`dockerall.group` for containers running as the Docker user. Jellyfin uses this identity even though it reads NAS media; its media mount is explicitly read-only. Use `nas.userid`/`nas.groupid` where NAS ownership is required (currently COPS and Paperless-ngx).
 
 Dedicated variables for this role are:
+
+docker_container_selection:
+
+    - list of Docker task sections to run
+
+The default list deploys every Docker service. Override it per host in `inventory/hosts.yml` to run only selected containers. The playground currently selects the Docker networks, Traefik, and WUD.
 
 fritzbox_exporter:  
 

@@ -34,4 +34,4 @@
      * $config['cops_full_url'] = 'http://192.168.1.xxx/cops/';
      * $config['cops_full_url'] = 'https://www.domainname.com/cops/';
      */
-    $config['cops_full_url'] = 'http://{{ main.hostname }}/cops/';
+    $config['cops_full_url'] = 'https://{{ main.subdomains.cops }}.{{ docker_domain }}/';

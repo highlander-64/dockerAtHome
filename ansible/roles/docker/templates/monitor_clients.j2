@@ -11,14 +11,14 @@ networks:
 services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:{{ docker.cadvisor }}
-    command:
-      - "--url_base_prefix=/cadvisor"
     environment:
-      - CADVISOR_HEALTHCHECK_URL=http://localhost:8080/cadvisor/healthz
+      - CADVISOR_HEALTHCHECK_URL=http://localhost:8080/healthz
     labels:
       - traefik.enable=true
-      - traefik.http.routers.cadvisor.entrypoints=web
-      - traefik.http.routers.cadvisor.rule=host(`{{ main.hostname }}`) && PathPrefix(`/cadvisor`)
+      - traefik.http.routers.cadvisor.entrypoints=websecure
+      - traefik.http.routers.cadvisor.rule=Host(`{{ main.subdomains.cadvisor }}.{{ docker_domain }}`)
+      - traefik.http.routers.cadvisor.tls=true
+      - traefik.http.routers.cadvisor.tls.certresolver=letsencrypt
       - traefik.http.routers.cadvisor.priority=20
       - traefik.http.routers.cadvisor.service=cadvisor
       - traefik.http.services.cadvisor.loadbalancer.server.port=8080
@@ -37,10 +37,10 @@ services:
     image: prom/node-exporter:{{ docker.node_exporter }}
     labels:
       - traefik.enable=true
-      - traefik.http.routers.node-exporter.entrypoints=web
-      - traefik.http.routers.node-exporter.rule=host(`{{ main.hostname }}`) && PathPrefix(`/node-exporter`)
-    #  - traefik.http.routers.node-exporter.middlewares=node-exporter-stripprefix
-    #  - traefik.http.middlewares.node-exporter-stripprefix.stripprefix.prefixes=/node-exporter
+      - traefik.http.routers.node-exporter.entrypoints=websecure
+      - traefik.http.routers.node-exporter.rule=Host(`{{ main.subdomains.node_exporter }}.{{ docker_domain }}`)
+      - traefik.http.routers.node-exporter.tls=true
+      - traefik.http.routers.node-exporter.tls.certresolver=letsencrypt
       - traefik.http.services.node-exporter.loadbalancer.server.port=9100
     networks:
       - {{ dockerall.external_network }}
@@ -56,5 +56,5 @@ services:
       - '--no-collector.textfile'
       - '--collector.filesystem.ignored-mount-points=^/(sys|proc|dev|host|etc)($$|/)'
       - '--no-collector.ipvs'
-      - '--web.telemetry-path=/node-exporter/metrics'
+      - '--web.telemetry-path=/metrics'
     restart: always

@@ -1,2 +1,17 @@
 ---
-# defaults file for setup
+# Docker containers deployed on a host. Override this list per host.
+docker_container_selection:
+  - docker_network
+  - backup
+  - traefik
+  - fritzbox_exporter
+  - monitor_clients
+  - monitor
+  - mealie
+  - cops
+  - wud
+  - homeassistant
+  - gethomepage
+  - jellyfin
+  - paperless-ngx
+  - prune
