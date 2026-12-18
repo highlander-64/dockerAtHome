@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/highlander-64/dockerAtHome/compare/v1.0.0...v1.0.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* Set subdomain names for containers ([#85](https://github.com/highlander-64/dockerAtHome/issues/85)) ([2243443](https://github.com/highlander-64/dockerAtHome/commit/22434433c49ac7d123786fa9424e7154f32baba8))
+
 ## [1.0.0](https://github.com/highlander-64/dockerAtHome/compare/v0.4.8...v1.0.0) (2026-12-18)
 
 
