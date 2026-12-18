@@ -83,7 +83,7 @@ A Raspberry Pi acts as the Ansible control node. The primary Docker host (`jarvi
   ansible-galaxy collection install -r ansible/requirements.yml
   ```
 
-- Ansible Vault for secret management (FritzBox credentials are vault-encrypted)
+- SOPS with age for secret management (the encrypted secrets are stored in `ansible/inventory/group_vars/all/secrets.sops.yml`)
 
 ### NFS ownership and Ansible warnings
 
@@ -176,7 +176,7 @@ To enable Renovate on GitHub:
    - `ansible-validate`
 7. Prevent force pushes to `main`. For automatic patch and minor merges, do not require a human approval; the required checks provide the merge gate. If approvals are required, someone must approve Renovate's pull requests before they can merge.
 
-The required check names become available for selection after the `Validate` workflow in `.github/workflows/validate.yml` has run on a pull request. It runs YAML linting and Ansible playbook syntax checks; it does not deploy or test upgraded containers on the Docker host. For the syntax check, Ansible uses a local inventory and an isolated configuration, so it does not load the local `ansible.cfg`, require a Vault password, or contact production hosts.
+The required check names become available for selection after the `Validate` workflow in `.github/workflows/validate.yml` has run on a pull request. It runs YAML linting and Ansible playbook syntax checks; it does not deploy or test upgraded containers on the Docker host. For the syntax check, Ansible uses a local inventory and an isolated configuration, so it does not load the local `ansible.cfg` or contact production hosts.
 
 Renovate updates and merges version changes in Git. The setup role also configures the Ansible control host to pull the repository and deploy the Docker playbook automatically. The repository location is configurable with `setup_git.repo_path` and defaults to `/home/ansible/dockerAtHome`. The timer runs on Saturday at 08:00 and Sunday at 06:00 in the system timezone, and retries are persistent after missed runs. GitHub does not receive any access to the Raspberry Pi.
 
@@ -191,10 +191,77 @@ The workflow authenticates with a GitHub App and creates a short-lived installat
 
 Keep the private key in GitHub Actions secrets only; do not commit it to the repository or print it in workflow logs. GitHub generates and expires the installation token automatically, so no token needs to be stored or rotated manually.
 
+## Secret management
+
+Sensitive values such as passwords and API keys are encrypted with [SOPS](https://getsops.io/) and [age](https://age-encryption.org/). The encrypted file is `ansible/inventory/group_vars/all/secrets.sops.yml`; the encryption rule and age recipient are configured in `.sops.yaml`.
+
+The repository contains only encrypted values and the age public recipient. The matching age private key is kept outside the repository and is required to decrypt or edit the secrets.
+
+### Install SOPS and age on Windows
+
+Install both applications with Windows Package Manager:
+
+```powershell
+winget install --exact --id SecretsOPerationS.SOPS
+winget install --exact --id FiloSottile.age
+```
+
+Open a new terminal after the installation so that the updated `PATH` is available. Verify the installation:
+
+```powershell
+sops --version
+age --version
+```
+
+Store the existing age private key outside the repository, for example at `$env:USERPROFILE\.config\sops\age\keys.txt`:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\sops\age"
+Copy-Item "C:\path\to\existing-age-key.txt" "$env:USERPROFILE\.config\sops\age\keys.txt"
+```
+
+Set `SOPS_AGE_KEY_FILE` for the current user so that SOPS and the VS Code extension can find the key:
+
+```powershell
+[Environment]::SetEnvironmentVariable(
+  "SOPS_AGE_KEY_FILE",
+  "$env:USERPROFILE\.config\sops\age\keys.txt",
+  "User"
+)
+```
+
+Start a new terminal or VS Code window after setting the environment variable.
+
+For a new age key, run `age-keygen -o "$env:USERPROFILE\.config\sops\age\keys.txt"` and use the printed public recipient in `.sops.yaml`. When changing the recipient, all secrets must be re-encrypted.
+
+### Edit secrets in VS Code
+
+Use the VS Code extension **SOPS easy edit** from ShipitSmarter (`shipitsmarter.sops-edit`). It decrypts the file in the editor, lets you edit it in place, and re-encrypts it when saving. Install it from the Extensions view or with:
+
+```powershell
+code --install-extension shipitsmarter.sops-edit
+```
+
+Make sure `sops` is available in `PATH` and that `SOPS_AGE_KEY_FILE` points to the private key. Open `ansible/inventory/group_vars/all/secrets.sops.yml` in VS Code and edit the decrypted values. Do not commit plaintext values or the age private key.
+
+### Copy the private key to the Ansible server
+
+The Ansible control node also needs SOPS, age and the `community.sops` collection. The setup role installs SOPS and age; `ansible-galaxy collection install -r ansible/requirements.yml` installs the collection.
+
+The private key belonging to the public age recipient must be copied manually to the Ansible server. This step must be performed outside the Git workflow so that the private key never lands in the GitHub repository. On Windows, copy it from the local key file to the `ansible` user's key file on the Ansible server:
+
+```powershell
+ssh ansible@<ANSIBLE_SERVER> "mkdir -p ~/.config/sops/age && chmod 700 ~/.config/sops/age"
+scp "$env:USERPROFILE\.config\sops\age\keys.txt" ansible@<ANSIBLE_SERVER>:~/.config/sops/age/keys.txt
+ssh ansible@<ANSIBLE_SERVER> "chmod 600 ~/.config/sops/age/keys.txt"
+```
+
+Replace `<ANSIBLE_SERVER>` with the hostname or IP address of the Ansible server. The path `~/.config/sops/age/keys.txt` matches the `age_keyfile` setting in `ansible/ansible.cfg`. Do not copy the private key into the repository or commit it.
+
 ## Security Notes
 
 - The environment is **not exposed to the internet**. All services are only reachable within the local home network via Traefik.
-- Sensitive credentials (e.g. FritzBox monitor password) are stored encrypted with **Ansible Vault**.
+- Sensitive credentials are encrypted with SOPS and age.
 - SSH access relies on **key-based authentication only**.
 
 ## Collection of hints and tipps to get the environment running
