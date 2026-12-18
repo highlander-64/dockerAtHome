@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.8](https://github.com/highlander-64/dockerAtHome/compare/v0.4.7...v0.4.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* update all scripts to reference to sops instead of ansible vault ([#77](https://github.com/highlander-64/dockerAtHome/issues/77)) ([139dc03](https://github.com/highlander-64/dockerAtHome/commit/139dc03f76ad3c56a4b1c1107034580d2afe2777))
+
 ## [0.4.7](https://github.com/highlander-64/dockerAtHome/compare/v0.4.6...v0.4.7) (2026-12-18)
 
 
