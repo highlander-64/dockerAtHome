@@ -30,9 +30,9 @@ Variables used across playbooks are stored in `inventory/group_vars/all/all.yml`
 
 `main.acme_email` is used for Let's Encrypt registration.
 
-`main.subdomains` contains one hostname label per application. Traefik combines each label with `main.domain`, routes HTTPS traffic to the selected service, and requests a certificate through the `letsencrypt` ACME DNS resolver.
+`main.subdomains` contains one hostname label per application. Traefik combines each label with the effective `docker_domain`, routes HTTPS traffic to the selected service, and requests a wildcard certificate through the `letsencrypt` ACME DNS resolver.
 
-`secret_duckdns.token` is the DuckDNS API token stored in `inventory/group_vars/all/secrets.sops.yml`. It is passed to Traefik as `DUCKDNS_TOKEN` for the ACME DNS challenge.
+`secret_duckdns.token` is the DuckDNS API token stored in `inventory/group_vars/all/secrets.sops.yml`. It is passed to Traefik as `DUCKDNS_TOKEN` for the ACME DNS challenge. The wildcard domain is configured as `*.{{ docker_domain }}` on the Traefik TLS store and applies to every HTTPS router.
 
 For local-only access, configure the Heimnetz-DNS or router to map every configured subdomain to the private Docker host IP. No public IP, port forwarding, or public HTTP challenge is needed.
 

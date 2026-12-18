@@ -23,7 +23,6 @@ services:
       - traefik.http.routers.cops.entryPoints=websecure
       - traefik.http.routers.cops.rule=Host(`{{ main.subdomains.cops }}.{{ docker_domain }}`)
       - traefik.http.routers.cops.tls=true
-      - traefik.http.routers.cops.tls.certresolver=letsencrypt
       - traefik.http.routers.cops.service=cops
       - traefik.http.services.cops.loadbalancer.server.port=80
       - homepage.group=Haus

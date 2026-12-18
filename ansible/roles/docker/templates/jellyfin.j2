@@ -25,7 +25,6 @@ services:
       - traefik.http.routers.jellyfin.entryPoints=websecure
       - traefik.http.routers.jellyfin.rule=Host(`{{ main.subdomains.jellyfin }}.{{ docker_domain }}`)
       - traefik.http.routers.jellyfin.tls=true
-      - traefik.http.routers.jellyfin.tls.certresolver=letsencrypt
       - traefik.http.routers.jellyfin.service=jellyfin
       - traefik.http.services.jellyfin.loadbalancer.server.port=8096
       - homepage.group=Unterhaltung
