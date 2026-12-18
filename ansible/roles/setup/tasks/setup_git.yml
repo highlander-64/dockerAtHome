@@ -1,4 +1,64 @@
 ---
+- name: Install age package
+  ansible.builtin.apt:
+    name:
+      - age
+      - ca-certificates
+      - curl
+    state: present
+    update_cache: true
+
+- name: Determine the SOPS release asset architecture
+  ansible.builtin.set_fact:
+    sops_architecture: "{{ sops_architecture_map.get(ansible_architecture, '') }}"
+  vars:
+    sops_architecture_map:
+      aarch64: arm64
+      arm64: arm64
+      x86_64: amd64
+      amd64: amd64
+      armv7l: arm
+      armv6l: arm
+      i386: 386
+      i686: 386
+
+- name: Verify that the target architecture is supported
+  ansible.builtin.assert:
+    that:
+      - sops_architecture | length > 0
+    fail_msg: "SOPS has no configured release mapping for architecture '{{ ansible_architecture }}'."
+
+- name: Get the latest SOPS GitHub release
+  ansible.builtin.uri:
+    url: https://api.github.com/repos/getsops/sops/releases/latest
+    return_content: true
+    status_code: 200
+    headers:
+      Accept: application/vnd.github+json
+  register: sops_latest_release
+
+- name: Determine the latest SOPS version
+  ansible.builtin.set_fact:
+    sops_version: "{{ sops_latest_release.json.tag_name | regex_replace('^v', '') }}"
+
+- name: Find the matching SOPS release asset
+  ansible.builtin.set_fact:
+    sops_release_assets: "{{ sops_latest_release.json.assets | selectattr('name', 'equalto', 'sops-v' ~ sops_version ~ '.linux.' ~ sops_architecture) | list }}"
+
+- name: Verify that a matching SOPS release asset exists
+  ansible.builtin.assert:
+    that:
+      - sops_release_assets | length == 1
+    fail_msg: "Could not find SOPS asset 'sops-v{{ sops_version }}.linux.{{ sops_architecture }}' in the latest GitHub release."
+
+- name: Install the latest SOPS binary
+  ansible.builtin.get_url:
+    url: "{{ sops_release_assets[0].browser_download_url }}"
+    dest: /usr/local/bin/sops
+    owner: root
+    group: root
+    mode: "0755"
+
 - name: Copy SSH config file for git
   ansible.builtin.copy:
     src: config
