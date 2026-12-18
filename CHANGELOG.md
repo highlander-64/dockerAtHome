@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.7](https://github.com/highlander-64/dockerAtHome/compare/v0.4.6...v0.4.7) (2026-12-18)
+
+
+### Bug Fixes
+
+* replace ansible vault with sops and age as secret handler ([#73](https://github.com/highlander-64/dockerAtHome/issues/73)) ([05169ad](https://github.com/highlander-64/dockerAtHome/commit/05169ad954694bf199ab8527f3ae09a1fdd92594))
+
 ## [0.4.6](https://github.com/highlander-64/dockerAtHome/compare/v0.4.5...v0.4.6) (2026-12-16)
 
 
