@@ -6,7 +6,7 @@ Setup of all systems incl. bash aliases, banner, hostname, docker and nfs share.
 
 ## Requirements
 
-Ansible is installed on a Raspberry Pi. Secrets are encrypted with Ansible Vault using a password file. This is not recommended, if you are running your environment not on a trusted local network!
+Ansible is installed on a Raspberry Pi. Secrets are encrypted with SOPS and age.
 
 ## Role Variables
 
