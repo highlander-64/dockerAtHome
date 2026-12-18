@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/highlander-64/dockerAtHome/compare/v1.0.2...v1.0.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* Fix ha proxy configuration ([#90](https://github.com/highlander-64/dockerAtHome/issues/90)) ([6213fb5](https://github.com/highlander-64/dockerAtHome/commit/6213fb5ed4d386faef4534bf8492f45d4e81b4b1))
+
 ## [1.0.2](https://github.com/highlander-64/dockerAtHome/compare/v1.0.1...v1.0.2) (2026-12-18)
 
 
