@@ -81,6 +81,9 @@ scrape_configs:
 
   - job_name: whatsupdocker
     metrics_path: /metrics
+    basic_auth:
+      username: '{{ secret_wud.username }}'
+      password: '{{ secret_wud.password }}'
     static_configs:
       - targets: ['wud:3000']
         labels:
