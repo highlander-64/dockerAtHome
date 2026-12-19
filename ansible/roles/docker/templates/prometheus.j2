@@ -26,10 +26,9 @@ scrape_configs:
 ### Prometheus
 
   - job_name: prometheus
-    scheme: https
     metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.subdomains.prometheus }}.{{ docker_domain }}']
+      - targets: ['prometheus:9090']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -37,10 +36,9 @@ scrape_configs:
 ## Reverse proxy monitoring
 
   - job_name: traefik
-    scheme: https
     metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.subdomains.metrics }}.{{ docker_domain }}']
+      - targets: ['reverse-proxy:8082']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -48,10 +46,9 @@ scrape_configs:
 ### cAdvisor
 
   - job_name: cadvisor
-    scheme: https
     metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.subdomains.cadvisor }}.{{ docker_domain }}']
+      - targets: ['cadvisor:8080']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -59,10 +56,9 @@ scrape_configs:
 ### node-exporter
 
   - job_name: node-exporter
-    scheme: https
     metrics_path: /metrics
     static_configs:
-      - targets: ['{{ main.subdomains.node_exporter }}.{{ docker_domain }}']
+      - targets: ['node-exporter:9100']
         labels:
           node: 'jarvis'
           group: 'kds115'
@@ -72,7 +68,7 @@ scrape_configs:
   - job_name: fritzbox-exporter
     metrics_path: /metrics
     static_configs:
-      - targets: ['{{ hostvars[inventory_hostname]['ansible_default_ipv4']['address'] }}:9042']
+      - targets: ['fritzbox_exporter:9787']
         labels:
           node: 'jarvis'
           group: 'kds115'

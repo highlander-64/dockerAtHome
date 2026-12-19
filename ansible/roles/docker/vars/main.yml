@@ -15,7 +15,7 @@ backup:
 # Set version for each docker compose file
 docker:
   cops: version-4.6.1
-  fritzbox_exporter: 50ebd8ff4588208b46fe7caed312903e18f96d3b
+  fritzbox_exporter: 4.1.0
   homeassistant: 2026.12.2
   mealie: v3.33.0
   cadvisor: v0.55.1
@@ -37,7 +37,7 @@ cops:
 
 fritzbox_exporter:
   user: monitor
-  gateway: http://192.168.10.1:49000
+  hostname: 192.168.10.1
   templates:
     - { src: fritzbox_exporter.j2, dest: "{{ dockerall.compose_files_path }}fritzbox_exporter/docker-compose.yaml" }
 

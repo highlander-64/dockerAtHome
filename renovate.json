@@ -21,6 +21,14 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
+      "matchStrings": ["(?m)^[ \\t]*fritzbox_exporter:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
+      "depNameTemplate": "pdreker/fritz_exporter",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
       "matchStrings": ["(?m)^[ \\t]*mealie:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
       "depNameTemplate": "ghcr.io/mealie-recipes/mealie",
       "datasourceTemplate": "docker",
