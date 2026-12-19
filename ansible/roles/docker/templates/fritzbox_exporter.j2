@@ -9,14 +9,15 @@ networks:
 
 services:
     fritzbox_exporter:
-      image: ghcr.io/sberk42/fritzbox_exporter:{{ docker.fritzbox_exporter }}
+      image: pdreker/fritz_exporter:{{ docker.fritzbox_exporter }}
       restart: unless-stopped
       ports:
-        - "9042:9042"
+        - "9787:9787"
       environment:
-        USERNAME: {{fritzbox_exporter.user}}
-        PASSWORD: {{secret_fritzbox_exporter.password}}
-        GATEWAY_URL: {{fritzbox_exporter.gateway}}
-        LISTEN_ADDRESS: 0.0.0.0:9042
+        FRITZ_HOSTNAME: {{ fritzbox_exporter.hostname }}
+        FRITZ_USERNAME: {{ fritzbox_exporter.user }}
+        FRITZ_PASSWORD: {{ secret_fritzbox_exporter.password }}
+        FRITZ_LISTEN_ADDRESS: 0.0.0.0
+        FRITZ_PORT: 9787
       networks:
         - {{ dockerall.external_network }}

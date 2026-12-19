@@ -63,7 +63,7 @@ The default list deploys every Docker service. Override it per host in `inventor
 fritzbox_exporter:  
 
     user:                      - username of fritzbox user to gather metrics, e.g .monitor  
-    gateway:                   - FritzBox gateway URL, e. g. http://192.168.10.1:49000
+    hostname:                  - FritzBox hostname or IP address, e. g. 192.168.10.1
 
 backup:
   backup_path: path to backup storage
