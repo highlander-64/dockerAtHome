@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/highlander-64/dockerAtHome/compare/v1.0.4...v1.0.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* update renovate configuration ([#100](https://github.com/highlander-64/dockerAtHome/issues/100)) ([86fa61f](https://github.com/highlander-64/dockerAtHome/commit/86fa61f1bf97d5b893816a0343f6d79ec4ceeb9f))
+
 ## [1.0.4](https://github.com/highlander-64/dockerAtHome/compare/v1.0.3...v1.0.4) (2026-12-18)
 
 
