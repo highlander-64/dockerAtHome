@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/highlander-64/dockerAtHome/compare/v1.0.6...v1.0.7) (2026-12-19)
+
+
+### Bug Fixes
+
+* Replace fritzbox exporter and use docker internal URLs for prome… ([#108](https://github.com/highlander-64/dockerAtHome/issues/108)) ([2e67ed4](https://github.com/highlander-64/dockerAtHome/commit/2e67ed4d9d98cdb3df02c065404561288064244b)), refs [#95](https://github.com/highlander-64/dockerAtHome/issues/95)
+
 ## [1.0.6](https://github.com/highlander-64/dockerAtHome/compare/v1.0.5...v1.0.6) (2026-12-19)
 
 
