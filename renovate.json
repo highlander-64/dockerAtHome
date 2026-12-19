@@ -5,6 +5,7 @@
   "schedule": ["before 5am on Saturday"],
   "minimumReleaseAge": "3 days",
   "dependencyDashboardApproval": false,
+  "prCreation": "immediate",
   "semanticCommits": "enabled",
   "semanticCommitType": "fix",
   "semanticCommitScope": "deps",

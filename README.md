@@ -179,7 +179,7 @@ The playbook applies the new compose configuration with the `community.docker` c
 
 ### Automated image updates with Renovate
 
-Renovate checks the image versions in `ansible/roles/docker/vars/main.yml` and opens pull requests for available updates. Its configuration is in `renovate.json`; patch and minor updates are configured for auto-merge only when Renovate identifies them as non-breaking (`matchIsBreaking: false`). Major and breaking updates remain open for manual review. Renovate uses `fix(deps)` commit messages so Release Please includes merged dependency updates in the changelog and creates a patch release. Dependency Dashboard approval is disabled, so eligible updates do not need to be manually checked off before Renovate creates their pull requests.
+Renovate checks the image versions in `ansible/roles/docker/vars/main.yml` and opens pull requests for available updates. Its configuration is in `renovate.json`; patch and minor updates are configured for automatic merge. Major updates remain open for manual review. Renovate uses `fix(deps)` commit messages so Release Please includes merged dependency updates in the changelog and creates a patch release. Dependency Dashboard approval is disabled and pull requests are created immediately, so eligible updates do not need to be manually checked off before Renovate creates their pull requests.
 
 To enable Renovate on GitHub:
 
