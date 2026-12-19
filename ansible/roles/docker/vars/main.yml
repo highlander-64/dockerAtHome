@@ -23,7 +23,7 @@ docker:
   grafana: 13.4.0
   prometheus: v3.17.0
   traefik: v3.8.2
-  wud: 9.10.1
+  wud: 9.11.0
   socket_proxy: v0.5.0
   gethomepage: v2.10.0
   jellyfin: 12.4
