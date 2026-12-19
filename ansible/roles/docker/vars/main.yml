@@ -28,7 +28,7 @@ docker:
   gethomepage: v2.10.0
   jellyfin: 12.4
   valkey: 9.2.2
-  paperless_ngx: 3.6.0
+  paperless_ngx: 3.6.2
 
 cops:
   templates:
