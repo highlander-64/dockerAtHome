@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/highlander-64/dockerAtHome/compare/v1.0.5...v1.0.6) (2026-12-19)
+
+
+### Bug Fixes
+
+* fix whats up docker metrics for prometheus ([#106](https://github.com/highlander-64/dockerAtHome/issues/106)) ([35faa1d](https://github.com/highlander-64/dockerAtHome/commit/35faa1d01f886d81bfc68ddee85fa6882dd8bba4)), refs [#96](https://github.com/highlander-64/dockerAtHome/issues/96)
+
 ## [1.0.5](https://github.com/highlander-64/dockerAtHome/compare/v1.0.4...v1.0.5) (2026-12-19)
 
 
