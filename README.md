@@ -13,6 +13,12 @@ The project automates the full lifecycle of a home server:
 
 A Raspberry Pi acts as the Ansible control node. The primary Docker host (`jarvis`) runs on an Intel machine inside the home network (`192.168.10.x`).
 
+## Project Dashboard
+
+Ideas and planned work are collected in the [GitHub Project Dashboard](https://github.com/users/highlander-64/projects/1/views/1). Create an issue with the `idea` label to add it to the dashboard.
+
+To close an idea issue automatically when its work is merged, add `Closes #<issue-number>` to the pull request description and merge the pull request into `main`. GitHub also recognizes `Fixes #<issue-number>` and `Resolves #<issue-number>`. The closing keyword must reference the issue; a branch name alone is not enough.
+
 ## Architecture
 
 ```text
