@@ -11,6 +11,15 @@ networks:
 services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:{{ docker.cadvisor }}
+    command:
+      - '--enable_metrics=cpu,memory,diskIO,network'
+      - '--docker_only=true'
+      - '--disable_root_cgroup_stats=true'
+      - '--housekeeping_interval=30s'
+      - '--max_housekeeping_interval=1m'
+      - '--allow_dynamic_housekeeping=true'
+      - '--store_container_labels=false'
+      - '--whitelisted_container_labels=com.docker.compose.project,com.docker.compose.project.working_dir,com.docker.compose.service'
     environment:
       - CADVISOR_HEALTHCHECK_URL=http://localhost:8080/healthz
     labels:
@@ -34,6 +43,8 @@ services:
 
   node-exporter:
     image: prom/node-exporter:{{ docker.node_exporter }}
+    hostname: {{ inventory_hostname }}
+    pid: host
     labels:
       - traefik.enable=true
       - traefik.http.routers.node-exporter.entrypoints=websecure

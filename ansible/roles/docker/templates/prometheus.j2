@@ -47,6 +47,10 @@ scrape_configs:
 
   - job_name: cadvisor
     metrics_path: /metrics
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: 'container_(cpu_usage_seconds_total|memory_(rss|cache|usage_bytes)|fs_(reads|writes)_bytes_total|network_(receive|transmit)_bytes_total|start_time_seconds|last_seen)'
+        action: keep
     static_configs:
       - targets: ['cadvisor:8080']
         labels:
