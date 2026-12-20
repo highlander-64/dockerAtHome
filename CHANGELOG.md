@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.8](https://github.com/highlander-64/dockerAtHome/compare/v1.0.7...v1.0.8) (2026-12-20)
+
+
+### Bug Fixes
+
+* Adjust settings for exporters to reduce load and enable some met… ([#114](https://github.com/highlander-64/dockerAtHome/issues/114)) ([a564a2c](https://github.com/highlander-64/dockerAtHome/commit/a564a2c111a45c692b9f27da7de462fae1648929)), refs [#113](https://github.com/highlander-64/dockerAtHome/issues/113)
+
 ## [1.0.7](https://github.com/highlander-64/dockerAtHome/compare/v1.0.6...v1.0.7) (2026-12-19)
 
 
