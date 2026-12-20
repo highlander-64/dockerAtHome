@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.9](https://github.com/highlander-64/dockerAtHome/compare/v1.0.8...v1.0.9) (2026-12-20)
+
+
+### Bug Fixes
+
+* Add blackbox-exporter to monitor http endpoints ([#117](https://github.com/highlander-64/dockerAtHome/issues/117)) ([b2b705f](https://github.com/highlander-64/dockerAtHome/commit/b2b705fcf4c1391989d44543c0a4705ebc900d69)), refs [#99](https://github.com/highlander-64/dockerAtHome/issues/99)
+
 ## [1.0.8](https://github.com/highlander-64/dockerAtHome/compare/v1.0.7...v1.0.8) (2026-12-20)
 
 
