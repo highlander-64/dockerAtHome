@@ -83,10 +83,9 @@ scrape_configs:
           - 'https://{{ main.subdomains.mealie }}.{{ docker_domain }}'
           - 'https://{{ main.subdomains.grafana }}.{{ docker_domain }}'
           - 'https://{{ main.subdomains.prometheus }}.{{ docker_domain }}'
-          - 'https://{{ main.subdomains.cadvisor }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.cadvisor }}.{{ docker_domain }}/healthz'
           - 'https://{{ main.subdomains.node_exporter }}.{{ docker_domain }}'
           - 'https://{{ main.subdomains.paperless }}.{{ docker_domain }}'
-          - 'https://{{ main.subdomains.metrics }}.{{ docker_domain }}'
           - 'https://{{ main.subdomains.traefik }}.{{ docker_domain }}'
           - 'https://{{ main.subdomains.wud }}.{{ docker_domain }}'
         labels:
