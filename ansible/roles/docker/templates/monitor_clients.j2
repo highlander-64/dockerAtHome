@@ -67,3 +67,13 @@ services:
       - '--no-collector.ipvs'
       - '--web.telemetry-path=/metrics'
     restart: always
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:{{ docker.blackbox_exporter }}
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+    networks:
+      - {{ dockerall.external_network }}
+    volumes:
+      - {{ dockerall.compose_files_path }}monitor_clients/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    restart: always

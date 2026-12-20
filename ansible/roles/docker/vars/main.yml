@@ -20,6 +20,7 @@ docker:
   mealie: v3.33.0
   cadvisor: v0.55.1
   node_exporter: v1.13.1
+  blackbox_exporter: v0.27.0
   grafana: 13.4.0
   prometheus: v3.17.0
   traefik: v3.8.3
@@ -67,9 +68,11 @@ mealie:
 monitor_clients:
   templates:
     - { src: monitor_clients.j2, dest: "{{ dockerall.compose_files_path }}monitor_clients/docker-compose.yaml" }
+    - { src: blackbox_exporter.j2, dest: "{{ dockerall.compose_files_path }}monitor_clients/blackbox.yml" }
 
 monitor:
   grafana_org_name: KDS115
+  prometheus_group: kds115
   templates:
     - { src: monitor.j2, dest: "{{ dockerall.compose_files_path }}monitor/docker-compose.yaml" }
     - { src: prometheus.j2, dest: "{{ dockerall.data_path }}monitor/prometheus.yml" }
