@@ -1,5 +1,5 @@
 ---
-# task to setup monitor clients like cAdvisor and node-exporter
+# task to setup monitor clients like cAdvisor, node-exporter and blackbox-exporter
 - name: Create monitor_clients directory
   ansible.builtin.file:
     path: "{{ dockerall.compose_files_path }}monitor_clients"
@@ -9,15 +9,30 @@
 
 - name: Configure monitor_clients and ensure its containers are running
   block:
-  - name: Copy monitor_clients compose file
+  - name: Copy monitor_clients configuration files
     template:
-      src: monitor_clients.j2
-      dest: "{{ dockerall.compose_files_path }}monitor_clients/docker-compose.yaml"
+      src: "{{ item.src }}"
+      dest: "{{ item.dest }}"
       owner: docker
       group: docker
       mode: '0644'
+    loop: "{{ monitor_clients.templates }}"
+    register: monitor_clients_template_result
 
   - name: Ensure monitor_clients containers are running
     community.docker.docker_compose_v2:
       project_src: "{{ dockerall.compose_files_path }}monitor_clients"
       state: present
+
+  - name: Restart blackbox-exporter when its configuration changes
+    community.docker.docker_compose_v2:
+      project_src: "{{ dockerall.compose_files_path }}monitor_clients"
+      services:
+        - blackbox-exporter
+      recreate: always
+    when: >-
+      monitor_clients_template_result.results
+      | selectattr('item.src', 'equalto', 'blackbox_exporter.j2')
+      | selectattr('changed')
+      | list
+      | length > 0

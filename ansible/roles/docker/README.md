@@ -82,6 +82,7 @@ docker:
   mealie:
   cadvisor:
   node_exporter:
+  blackbox_exporter:
   grafana:
   prometheus:
   traefik:
@@ -98,6 +99,8 @@ gethomepage:
 `homeassistant.trusted_proxies` contains the Docker network CIDR allowed to forward client IP headers to Home Assistant. It defaults to `172.19.0.0/16`, the Traefik external Docker network used by this setup. On a fresh installation, Ansible starts Home Assistant once so `.storage/http` is initialized, then writes the proxy settings and starts the container again.
 
 `monitor.grafana_org_name` sets both the Grafana anonymous organization and the name applied to the default organization through the Grafana API. It defaults to `KDS115`.
+
+`monitor.prometheus_group` sets the Prometheus `group` label and the `monitor` external label suffix. It defaults to `kds115`.
 
 ## Example Playbook
 

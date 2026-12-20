@@ -6,7 +6,7 @@ global:
   # Attach these labels to any time series or alerts when communicating with
   # external systems (federation, remote storage, Alertmanager).
   external_labels:
-    monitor: 'kds115-monitor'
+    monitor: '{{ monitor.prometheus_group }}-monitor'
 
   # Rule files path
 #rule_files:
@@ -30,8 +30,8 @@ scrape_configs:
     static_configs:
       - targets: ['prometheus:9090']
         labels:
-          node: 'jarvis'
-          group: 'kds115'
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
 
 ## Reverse proxy monitoring
 
@@ -40,8 +40,8 @@ scrape_configs:
     static_configs:
       - targets: ['reverse-proxy:8082']
         labels:
-          node: 'jarvis'
-          group: 'kds115'
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
 
 ### cAdvisor
 
@@ -54,9 +54,9 @@ scrape_configs:
     static_configs:
       - targets: ['cadvisor:8080']
         labels:
-          instance: 'jarvis'
-          node: 'jarvis'
-          group: 'kds115'
+          instance: '{{ inventory_hostname }}'
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
 
 ### node-exporter
 
@@ -65,8 +65,40 @@ scrape_configs:
     static_configs:
       - targets: ['node-exporter:9100']
         labels:
-          node: 'jarvis'
-          group: 'kds115'
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
+
+### blackbox-exporter
+
+  - job_name: blackbox-http
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - 'https://{{ main.subdomains.cops }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.homepage }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.homeassistant }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.jellyfin }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.mealie }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.grafana }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.prometheus }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.cadvisor }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.node_exporter }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.paperless }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.metrics }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.traefik }}.{{ docker_domain }}'
+          - 'https://{{ main.subdomains.wud }}.{{ docker_domain }}'
+        labels:
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
 
 ### fritzbox-exporter
 
@@ -75,8 +107,8 @@ scrape_configs:
     static_configs:
       - targets: ['fritzbox_exporter:9787']
         labels:
-          node: 'jarvis'
-          group: 'kds115'
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
 
 ### WhatsUpDocker
 
@@ -88,5 +120,5 @@ scrape_configs:
     static_configs:
       - targets: ['wud:3000']
         labels:
-          node: 'jarvis'
-          group: 'kds115' 
+          node: '{{ inventory_hostname }}'
+          group: '{{ monitor.prometheus_group }}'
