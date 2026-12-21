@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.15](https://github.com/highlander-64/dockerAtHome/compare/v1.0.14...v1.0.15) (2026-12-21)
+
+
+### Bug Fixes
+
+* Fix nfs mount for immich and activate mealie widget for gethomepage ([#130](https://github.com/highlander-64/dockerAtHome/issues/130)) ([cf22451](https://github.com/highlander-64/dockerAtHome/commit/cf224515d43a922c3ef350d31dd35dd685f10666))
+
 ## [1.0.14](https://github.com/highlander-64/dockerAtHome/compare/v1.0.13...v1.0.14) (2026-12-21)
 
 
