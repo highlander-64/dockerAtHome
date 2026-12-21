@@ -13,6 +13,13 @@ services:
     container_name: homebox
     environment:
       TZ: Europe/Berlin
+      HBOX_MODE: "{{ homebox_mode }}"
+      HBOX_LOG_LEVEL: "{{ homebox_log_level }}"
+      HBOX_LOG_FORMAT: "{{ homebox_log_format }}"
+      HBOX_WEB_MAX_UPLOAD_SIZE: "{{ homebox_web_max_upload_size }}"
+      HBOX_OPTIONS_ALLOW_ANALYTICS: "{{ homebox_allow_analytics | bool | lower }}"
+      HBOX_OPTIONS_ALLOW_REGISTRATION: "{{ homebox_allow_registration | bool | lower }}"
+      HBOX_OPTIONS_TRUST_PROXY: "{{ homebox_trust_proxy | bool | lower }}"
       HBOX_AUTH_API_KEY_PEPPER: "{{ homebox_api_key_pepper }}"
     volumes:
       - {{ dockerall.data_path }}homebox-data:/data
@@ -29,6 +36,9 @@ services:
       - homepage.href=https://{{ main.subdomains.homebox }}.{{ docker_domain }}
       - homepage.description=Hausinventar
       - homepage.showStats=false
+      - homepage.widget.type=homebox
+      - homepage.widget.url=https://{{ main.subdomains.homebox }}.{{ docker_domain }}
+      - homepage.widget.fields=["items", "locations"]
     restart: unless-stopped
     networks:
       - {{ dockerall.external_network }}
