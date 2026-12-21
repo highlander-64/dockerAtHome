@@ -31,5 +31,5 @@ homebox_allow_registration: false
 homebox_trust_proxy: true
 
 # Immich runtime configuration.
-immich_allow_setup: true
+immich_allow_setup: false
 immich_trusted_proxies: 172.19.0.0/16
