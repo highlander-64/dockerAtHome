@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.13](https://github.com/highlander-64/dockerAtHome/compare/v1.0.12...v1.0.13) (2026-12-21)
+
+
+### Bug Fixes
+
+* adjust gethomepage and homebox settings ([#126](https://github.com/highlander-64/dockerAtHome/issues/126)) ([8b7bf71](https://github.com/highlander-64/dockerAtHome/commit/8b7bf710ea0d48f8f291eb45820c8d1d04cc24db))
+
 ## [1.0.12](https://github.com/highlander-64/dockerAtHome/compare/v1.0.11...v1.0.12) (2026-12-21)
 
 
