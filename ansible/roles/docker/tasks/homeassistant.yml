@@ -80,6 +80,22 @@
       }}
   when: homeassistant_http_storage.stat.exists
 
+- name: Check whether Home Assistant proxy configuration changed
+  ansible.builtin.set_fact:
+    homeassistant_proxy_configuration_changed: >-
+      {{
+        (
+          homeassistant_http_store.data.stable.use_x_forwarded_for
+          | default(false)
+        ) != true
+        or
+        (
+          homeassistant_http_store.data.stable.trusted_proxies
+          | default([])
+        ) != homeassistant.trusted_proxies
+      }}
+  when: homeassistant_http_storage.stat.exists
+
 - name: Verify Home Assistant HTTP storage exists
   ansible.builtin.assert:
     that:
@@ -92,6 +108,7 @@
   community.docker.docker_compose_v2:
     project_src: "{{ dockerall.compose_files_path }}homeassistant"
     state: stopped
+  when: homeassistant_proxy_configuration_changed
 
 - name: Configure trusted reverse proxy in HTTP storage
   ansible.builtin.copy:
@@ -100,8 +117,10 @@
     owner: root
     group: root
     mode: '0600'
+  when: homeassistant_proxy_configuration_changed
 
 - name: Start Home Assistant with proxy configuration
   community.docker.docker_compose_v2:
     project_src: "{{ dockerall.compose_files_path }}homeassistant"
     state: present
+  when: homeassistant_proxy_configuration_changed
