@@ -1,0 +1,51 @@
+---
+# task to setup homebox
+- name: Create homebox directory
+  ansible.builtin.file:
+    path: "{{ dockerall.compose_files_path }}homebox"
+    state: directory
+    owner: docker
+    group: docker
+
+- name: Create homebox data directory
+  ansible.builtin.file:
+    path: "{{ dockerall.data_path }}homebox-data"
+    state: directory
+    owner: docker
+    group: docker
+
+- name: Generate persistent Homebox API key pepper
+  ansible.builtin.copy:
+    content: "{{ lookup('password', '/dev/null length=48 chars=ascii_letters,digits') }}"
+    dest: "{{ dockerall.data_path }}homebox-data/.api_key_pepper"
+    owner: docker
+    group: docker
+    mode: '0600'
+    force: false
+  no_log: true
+
+- name: Read Homebox API key pepper
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}homebox-data/.api_key_pepper"
+  register: homebox_api_key_pepper_file
+  no_log: true
+
+- name: Set Homebox API key pepper
+  ansible.builtin.set_fact:
+    homebox_api_key_pepper: "{{ homebox_api_key_pepper_file.content | b64decode | trim }}"
+  no_log: true
+
+- name: Configure homebox and ensure its containers are running
+  block:
+    - name: Copy homebox compose file
+      ansible.builtin.template:
+        src: homebox.j2
+        dest: "{{ dockerall.compose_files_path }}homebox/docker-compose.yaml"
+        owner: docker
+        group: docker
+        mode: '0644'
+
+    - name: Ensure homebox containers are running
+      community.docker.docker_compose_v2:
+        project_src: "{{ dockerall.compose_files_path }}homebox"
+        state: present

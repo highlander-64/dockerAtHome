@@ -52,7 +52,7 @@ services:
       - traefik.http.routers.dashboard.rule=Host(`{{ main.subdomains.traefik }}.{{ docker_domain }}`)
       - traefik.http.routers.dashboard.tls=true
       - traefik.http.routers.dashboard.service=api@internal
-      - homepage.group=Administration
+      - homepage.group=Maschinenraum
       - homepage.icon=traefik.png
       - homepage.name=Traefik
       - homepage.href=https://{{ main.subdomains.traefik }}.{{ docker_domain }}/dashboard/
