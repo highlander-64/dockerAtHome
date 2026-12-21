@@ -15,3 +15,6 @@ docker_container_selection:
   - jellyfin
   - paperless-ngx
   - prune
+
+# Run a speedtest every four hours by default.
+monitor_speedtest_scrape_interval: 4h
