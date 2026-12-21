@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.12](https://github.com/highlander-64/dockerAtHome/compare/v1.0.11...v1.0.12) (2026-12-21)
+
+
+### Bug Fixes
+
+* Add homebox application as our new inventory system ([#124](https://github.com/highlander-64/dockerAtHome/issues/124)) ([002104f](https://github.com/highlander-64/dockerAtHome/commit/002104f8e0cbebc6e164dcc9cca9d4d3902854c6)), refs [#97](https://github.com/highlander-64/dockerAtHome/issues/97)
+
 ## [1.0.11](https://github.com/highlander-64/dockerAtHome/compare/v1.0.10...v1.0.11) (2026-12-21)
 
 
