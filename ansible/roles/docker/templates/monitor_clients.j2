@@ -77,3 +77,9 @@ services:
     volumes:
       - {{ dockerall.compose_files_path }}monitor_clients/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
     restart: always
+
+  speedtest-exporter:
+    image: ghcr.io/miguelndecarvalho/speedtest-exporter:{{ docker.speedtest_exporter }}
+    networks:
+      - {{ dockerall.external_network }}
+    restart: unless-stopped

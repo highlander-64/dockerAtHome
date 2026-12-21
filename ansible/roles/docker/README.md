@@ -83,6 +83,7 @@ docker:
   cadvisor:
   node_exporter:
   blackbox_exporter:
+  speedtest_exporter:
   grafana:
   prometheus:
   traefik:
@@ -101,6 +102,20 @@ gethomepage:
 `monitor.grafana_org_name` sets both the Grafana anonymous organization and the name applied to the default organization through the Grafana API. It defaults to `KDS115`.
 
 `monitor.prometheus_group` sets the Prometheus `group` label and the `monitor` external label suffix. It defaults to `kds115`.
+
+`monitor_speedtest_scrape_interval` controls how often the Speedtest Exporter runs a test. It defaults to `4h`. The exporter is deployed with the other monitoring clients and exposes download, upload, ping, and jitter metrics to Prometheus.
+
+### Temporary speedtest diagnosis
+
+For a temporary diagnosis, override the interval with a shorter Prometheus duration, for example `15m`:
+
+    ansible-playbook playbooks/docker.yml --limit jarvis -e monitor_speedtest_scrape_interval=15m
+
+The temporary interval remains active until the next playbook run without the extra variable. Restore the normal four-hour interval with:
+
+    ansible-playbook playbooks/docker.yml --limit jarvis
+
+Use a short interval only while diagnosing a problem because every test briefly consumes the internet uplink and downlink. After the diagnosis, restore the normal interval.
 
 ## Example Playbook
 
