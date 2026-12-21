@@ -19,3 +19,12 @@ docker_container_selection:
 
 # Run a speedtest every four hours by default.
 monitor_speedtest_scrape_interval: 4h
+
+# Homebox runtime configuration.
+homebox_mode: production
+homebox_log_level: info
+homebox_log_format: text
+homebox_web_max_upload_size: 10
+homebox_allow_analytics: false
+homebox_allow_registration: false
+homebox_trust_proxy: true

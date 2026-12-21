@@ -102,6 +102,8 @@ gethomepage:
 
 `main.subdomains.homebox` defines the Homebox hostname label. It defaults to `inventar`. The role creates `/srv/docker/data/homebox-data`, persists a generated API key pepper in `.api_key_pepper`, mounts the data directory at `/data`, and exposes Homebox through Traefik. The pepper is generated once and reused on later runs.
 
+Homebox runtime settings are configurable through `homebox_mode`, `homebox_log_level`, `homebox_log_format`, `homebox_web_max_upload_size`, `homebox_allow_analytics`, `homebox_allow_registration`, and `homebox_trust_proxy`. The defaults are production mode, info/text logging, a 10 MB upload limit, analytics disabled, registration disabled, and proxy headers trusted. Set `homebox_allow_registration` to `true` only while creating the first user.
+
 `monitor.grafana_org_name` sets both the Grafana anonymous organization and the name applied to the default organization through the Grafana API. It defaults to `KDS115`.
 
 `monitor.prometheus_group` sets the Prometheus `group` label and the `monitor` external label suffix. It defaults to `kds115`.
