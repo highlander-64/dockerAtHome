@@ -1,6 +1,7 @@
 global:
-  scrape_interval:     1m # By default, scrape targets every 15 seconds.
-  scrape_timeout:     45s
+  # Align with cAdvisor's 30-second housekeeping interval.
+  scrape_interval:     30s
+  scrape_timeout:     25s
   evaluation_interval: 1m
 
   # Attach these labels to any time series or alerts when communicating with
