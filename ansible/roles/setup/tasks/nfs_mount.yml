@@ -141,9 +141,6 @@
 - name: Ensure Immich archive directory exists
   ansible.builtin.file:
     dest: "{{ nas.mounts.immich_archive }}"
-    mode: '0755'
-    owner: "{{ nas.userid }}"
-    group: "{{ nas.groupid }}"
     state: directory
 
 - name: Mount Immich archive directory from Synology
