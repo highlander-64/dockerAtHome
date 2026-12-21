@@ -19,6 +19,7 @@ main:
     paperless: dokumente
     homeassistant: ha
     homebox: inventar
+    immich: fotos
 
 dockerall:
   id: 1002
@@ -37,3 +38,5 @@ nas:
     backup: /mnt/backup
     media: /mnt/media
     paperless: /mnt/Aktenschrank
+    immich_upload: /mnt/Bilder
+    immich_archive: /mnt/photo

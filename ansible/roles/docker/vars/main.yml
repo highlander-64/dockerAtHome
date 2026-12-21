@@ -30,6 +30,8 @@ docker:
   socket_proxy: v0.5.0
   gethomepage: v2.10.0
   jellyfin: 12.4
+  immich: v4.0.0
+  immich_postgres: 19-vectorchord1.5.0
   valkey: 9.2.2
   paperless_ngx: 3.6.2
 
@@ -66,6 +68,10 @@ homebox:
 jellyfin:
   templates:
     - { src: jellyfin.j2, dest: "{{ dockerall.compose_files_path }}jellyfin/docker-compose.yaml" }
+
+immich:
+  templates:
+    - { src: immich.j2, dest: "{{ dockerall.compose_files_path }}immich/docker-compose.yaml" }
 
 mealie:
   templates:

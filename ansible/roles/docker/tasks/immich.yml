@@ -1,0 +1,57 @@
+---
+# task to setup immich
+- name: Create immich directory
+  ansible.builtin.file:
+    path: "{{ dockerall.compose_files_path }}immich"
+    state: directory
+    owner: docker
+    group: docker
+
+- name: Create immich data directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    mode: '0775'
+  loop:
+    - "{{ dockerall.data_path }}immich-data"
+    - "{{ dockerall.data_path }}immich-data/postgres"
+    - "{{ dockerall.data_path }}immich-data/cache"
+    - "{{ dockerall.data_path }}immich-data/model-cache"
+
+- name: Generate persistent Immich database password
+  ansible.builtin.copy:
+    content: "{{ lookup('password', '/dev/null length=32 chars=ascii_letters,digits') }}"
+    dest: "{{ dockerall.data_path }}immich-data/.db_password"
+    owner: root
+    group: root
+    mode: '0600'
+    force: false
+  no_log: true
+
+- name: Read Immich database password
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}immich-data/.db_password"
+  register: immich_db_password_file
+  no_log: true
+
+- name: Set Immich database password
+  ansible.builtin.set_fact:
+    immich_db_password: "{{ immich_db_password_file.content | b64decode | trim }}"
+  no_log: true
+
+- name: Configure immich and ensure its containers are running
+  block:
+    - name: Copy immich compose file
+      ansible.builtin.template:
+        src: immich.j2
+        dest: "{{ dockerall.compose_files_path }}immich/docker-compose.yaml"
+        owner: docker
+        group: docker
+        mode: '0644'
+
+    - name: Ensure immich containers are running
+      community.docker.docker_compose_v2:
+        project_src: "{{ dockerall.compose_files_path }}immich"
+        state: present

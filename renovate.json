@@ -125,6 +125,22 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
+      "matchStrings": ["(?m)^[ \\t]*immich:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
+      "depNameTemplate": "ghcr.io/immich-app/immich-server",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
+      "matchStrings": ["(?m)^[ \\t]*immich_postgres:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
+      "depNameTemplate": "ghcr.io/immich-app/postgres",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
       "matchStrings": ["(?m)^[ \\t]*paperless_ngx:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
       "depNameTemplate": "ghcr.io/paperless-ngx/paperless-ngx",
       "datasourceTemplate": "docker",
