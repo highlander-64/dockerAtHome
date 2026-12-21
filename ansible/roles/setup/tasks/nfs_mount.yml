@@ -98,6 +98,14 @@
     fstype: nfs
     opts: rw
 
+- name: Apply Immich upload directory permissions
+  ansible.builtin.file:
+    dest: "{{ nas.mounts.immich_upload }}"
+    mode: '0775'
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    state: directory
+
 # Create mount directory for the existing Immich photo archive
 - name: Ensure Immich archive directory exists
   ansible.builtin.file:
