@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.16](https://github.com/highlander-64/dockerAtHome/compare/v1.0.15...v1.0.16) (2026-12-21)
+
+
+### Bug Fixes
+
+* Set mounts and folders for immich ([#133](https://github.com/highlander-64/dockerAtHome/issues/133)) ([561adbe](https://github.com/highlander-64/dockerAtHome/commit/561adbe87a9a18979ee83453db58ae25a44f54d6))
+
 ## [1.0.15](https://github.com/highlander-64/dockerAtHome/compare/v1.0.14...v1.0.15) (2026-12-21)
 
 
