@@ -27,6 +27,11 @@ services:
       - homepage.href=https://{{ main.subdomains.mealie }}.{{ docker_domain }}
       - homepage.description=Rezeptverwaltung
       - homepage.showStats=false
+      - homepage.widget.type=mealie
+      - homepage.widget.url=https://{{ main.subdomains.mealie }}.{{ docker_domain }}
+      - homepage.widget.key={{ secret_mealie.key }}
+      - homepage.widget.version=2
+      - homepage.widget.fields=["recipes", "users", "categories", "tags"]
     ports:
         - "9925:9000" # 
     deploy:
