@@ -43,6 +43,7 @@ To close an idea issue automatically when its work is merged, add `Closes #<issu
 | [Paperless-ngx](https://docs.paperless-ngx.com/) | Paperless document management system |
 | [Mealie](https://mealie.io/) | Self-hosted recipe manager |
 | [Jellyfin](https://jellyfin.org/) | Media manager |
+| [Immich](https://immich.app/) | Photo and video management |
 | [COPS](https://github.com/mikespub-org/seblucas-cops) | Calibre OPDS/HTML e-book server |
 | [homepage](https://gethomepage.dev/) | Dashboard for all services |
 | [WUD](https://fmartinou.github.io/whats-up-docker/) | Docker image update notifier |

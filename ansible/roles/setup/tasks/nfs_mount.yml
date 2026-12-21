@@ -80,3 +80,37 @@
     path: "{{ nas.mounts.paperless }}"
     state: mounted
     fstype: nfs
+
+# Create mount directory for Immich uploads
+- name: Ensure Immich upload directory exists
+  ansible.builtin.file:
+    dest: "{{ nas.mounts.immich_upload }}"
+    mode: '0775'
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    state: directory
+
+- name: Mount Immich upload directory from Synology
+  ansible.posix.mount:
+    src: "{{ nfs_server }}:/volume1/Bilder"
+    path: "{{ nas.mounts.immich_upload }}"
+    state: mounted
+    fstype: nfs
+    opts: rw
+
+# Create mount directory for the existing Immich photo archive
+- name: Ensure Immich archive directory exists
+  ansible.builtin.file:
+    dest: "{{ nas.mounts.immich_archive }}"
+    mode: '0755'
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    state: directory
+
+- name: Mount Immich archive directory from Synology
+  ansible.posix.mount:
+    src: "{{ nfs_server }}:/volume1/photo"
+    path: "{{ nas.mounts.immich_archive }}"
+    state: mounted
+    fstype: nfs
+    opts: ro

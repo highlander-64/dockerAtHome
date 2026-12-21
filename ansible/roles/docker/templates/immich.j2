@@ -1,0 +1,94 @@
+#######################################
+# Immich - photo and video management
+#######################################
+
+networks:
+  {{ dockerall.external_network }}:
+    name: {{ dockerall.external_network }}
+    external: true
+
+services:
+  immich-server:
+    image: ghcr.io/immich-app/immich-server:{{ docker.immich }}
+    container_name: immich_server
+    user: "{{ nas.userid }}:{{ nas.groupid }}"
+    environment:
+      TZ: Europe/Berlin
+      IMMICH_ENV: production
+      IMMICH_LOG_LEVEL: log
+      IMMICH_LOG_FORMAT: console
+      IMMICH_ALLOW_SETUP: "{{ immich_allow_setup | bool | lower }}"
+      IMMICH_TRUSTED_PROXIES: "{{ immich_trusted_proxies }}"
+      DB_HOSTNAME: database
+      DB_PORT: "5432"
+      DB_USERNAME: postgres
+      DB_PASSWORD: "{{ immich_db_password }}"
+      DB_DATABASE_NAME: immich
+    volumes:
+      - {{ nas.mounts.immich_upload }}:/data
+      - {{ nas.mounts.immich_archive }}:/external/photos:ro
+      - {{ dockerall.data_path }}immich-data/cache:/cache
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.immich.entryPoints=websecure
+      - traefik.http.routers.immich.rule=Host(`{{ main.subdomains.immich }}.{{ docker_domain }}`)
+      - traefik.http.routers.immich.tls=true
+      - traefik.http.routers.immich.service=immich
+      - traefik.http.services.immich.loadbalancer.server.port=2283
+      - homepage.group=Haus
+      - homepage.icon=immich.png
+      - homepage.name=Immich
+      - homepage.href=https://{{ main.subdomains.immich }}.{{ docker_domain }}
+      - homepage.description=Fotos und Videos
+      - homepage.showStats=false
+    depends_on:
+      - redis
+      - database
+    restart: always
+    healthcheck:
+      disable: false
+    networks:
+      - {{ dockerall.external_network }}
+
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:{{ docker.immich }}
+    container_name: immich_machine_learning
+    environment:
+      TZ: Europe/Berlin
+      IMMICH_ENV: production
+      IMMICH_LOG_LEVEL: log
+      IMMICH_LOG_FORMAT: console
+    volumes:
+      - {{ dockerall.data_path }}immich-data/model-cache:/cache
+    restart: always
+    healthcheck:
+      disable: false
+    networks:
+      - {{ dockerall.external_network }}
+
+  redis:
+    image: docker.io/valkey/valkey:{{ docker.valkey }}
+    container_name: immich_redis
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+    restart: always
+    networks:
+      - {{ dockerall.external_network }}
+
+  database:
+    image: ghcr.io/immich-app/postgres:{{ docker.immich_postgres }}
+    container_name: immich_postgres
+    environment:
+      POSTGRES_PASSWORD: "{{ immich_db_password }}"
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+    volumes:
+      - {{ dockerall.data_path }}immich-data/postgres:/var/lib/postgresql/data
+    shm_size: 128mb
+    restart: always
+    healthcheck:
+      disable: false
+    networks:
+      - {{ dockerall.external_network }}

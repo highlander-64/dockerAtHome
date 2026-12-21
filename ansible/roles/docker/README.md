@@ -92,6 +92,7 @@ docker:
   socket_proxy:
   gethomepage:
   jellyfin:
+  immich:
 
 Set the config files for gethomepage:
 
@@ -101,6 +102,12 @@ gethomepage:
 `homeassistant.trusted_proxies` contains the Docker network CIDR allowed to forward client IP headers to Home Assistant. It defaults to `172.19.0.0/16`, the Traefik external Docker network used by this setup. On a fresh installation, Ansible starts Home Assistant once so `.storage/http` is initialized, then writes the proxy settings and starts the container again. On subsequent runs, Home Assistant is stopped and restarted only when the proxy settings in `.storage/http` differ from the configured values.
 
 `main.subdomains.homebox` defines the Homebox hostname label. It defaults to `inventar`. The role creates `/srv/docker/data/homebox-data`, persists a generated API key pepper in `.api_key_pepper`, mounts the data directory at `/data`, and exposes Homebox through Traefik. The pepper is generated once and reused on later runs.
+
+`main.subdomains.immich` defines the Immich hostname label and defaults to `fotos`. `nas.mounts.immich_upload` and `nas.mounts.immich_archive` point to the local NFS mount paths for `/volume1/Bilder` and `/volume1/photo`. The Immich upload share is mounted read-write, while the existing photo archive is mounted read-only. The Immich database and local caches remain under `/srv/docker/data/immich-data` and are included in the existing Docker backup.
+
+The Synology NFS exports for `/volume1/Bilder` and `/volume1/photo` must preserve UID/GID `1027/100` (`No mapping`). The Immich server runs with that identity. Set `immich_allow_setup` to `false` after the initial administrator has been created.
+
+After the initial login, create an external library for the administrator and add `/external/photos` as its import path. Run a scan to import the existing archive. Mobile uploads are stored automatically in `/Bilder` through the writable `/data` upload location.
 
 Homebox runtime settings are configurable through `homebox_mode`, `homebox_log_level`, `homebox_log_format`, `homebox_web_max_upload_size`, `homebox_allow_analytics`, `homebox_allow_registration`, and `homebox_trust_proxy`. The defaults are production mode, info/text logging, a 10 MB upload limit, analytics disabled, registration disabled, and proxy headers trusted. Set `homebox_allow_registration` to `true` only while creating the first user.
 

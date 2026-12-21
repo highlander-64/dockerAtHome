@@ -14,6 +14,7 @@ docker_container_selection:
   - homebox
   - gethomepage
   - jellyfin
+  - immich
   - paperless-ngx
   - prune
 
@@ -28,3 +29,7 @@ homebox_web_max_upload_size: 10
 homebox_allow_analytics: false
 homebox_allow_registration: false
 homebox_trust_proxy: true
+
+# Immich runtime configuration.
+immich_allow_setup: true
+immich_trusted_proxies: 172.19.0.0/16

@@ -38,6 +38,8 @@ services:
       - homepage.showStats=false
       - homepage.widget.type=homebox
       - homepage.widget.url=https://{{ main.subdomains.homebox }}.{{ docker_domain }}
+      - homepage.widget.username={{ secret_homebox.username }}
+      - homepage.widget.password={{ secret_homebox.password }}
       - homepage.widget.fields=["items", "locations"]
     restart: unless-stopped
     networks:
