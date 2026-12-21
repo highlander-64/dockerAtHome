@@ -24,7 +24,7 @@ services:
       - traefik.http.routers.grafana.rule=Host(`{{ main.subdomains.grafana }}.{{ docker_domain }}`)
       - traefik.http.routers.grafana.tls=true
       - traefik.http.services.grafana.loadbalancer.server.port=3000
-      - homepage.group=Werkzeug
+      - homepage.group=Maschinenraum
       - homepage.icon=grafana.png
       - homepage.name=Grafana
       - homepage.href=https://{{ main.subdomains.grafana }}.{{ docker_domain }}
@@ -62,7 +62,7 @@ services:
       - traefik.http.routers.prometheus.rule=Host(`{{ main.subdomains.prometheus }}.{{ docker_domain }}`)
       - traefik.http.routers.prometheus.tls=true
       - traefik.http.services.prometheus.loadbalancer.server.port=9090
-      - homepage.group=Administration
+      - homepage.group=Maschinenraum
       - homepage.icon=prometheus.png
       - homepage.name=Prometheus
       - homepage.href=https://{{ main.subdomains.prometheus }}.{{ docker_domain }}

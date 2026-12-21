@@ -45,6 +45,14 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
+      "matchStrings": ["(?m)^[ \\t]*homebox:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
+      "depNameTemplate": "ghcr.io/sysadminsmedia/homebox",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^ansible\\/roles\\/docker\\/vars\\/main\\.yml$/"],
       "matchStrings": ["(?m)^[ \\t]*cadvisor:[ \\t]*(?<currentValue>[^\\s#]+)[ \\t\\r]*$"],
       "depNameTemplate": "gcr.io/cadvisor/cadvisor",
       "datasourceTemplate": "docker",

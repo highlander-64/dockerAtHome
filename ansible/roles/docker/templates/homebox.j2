@@ -1,0 +1,34 @@
+#######################################
+# Homebox - home inventory and organization
+#######################################
+
+networks:
+  {{ dockerall.external_network }}:
+    name: {{ dockerall.external_network }}
+    external: true
+
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:{{ docker.homebox }}
+    container_name: homebox
+    environment:
+      TZ: Europe/Berlin
+      HBOX_AUTH_API_KEY_PEPPER: "{{ homebox_api_key_pepper }}"
+    volumes:
+      - {{ dockerall.data_path }}homebox-data:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.homebox.entryPoints=websecure
+      - traefik.http.routers.homebox.rule=Host(`{{ main.subdomains.homebox }}.{{ docker_domain }}`)
+      - traefik.http.routers.homebox.tls=true
+      - traefik.http.routers.homebox.service=homebox
+      - traefik.http.services.homebox.loadbalancer.server.port=7745
+      - homepage.group=Haus
+      - homepage.icon=homebox.png
+      - homepage.name=Homebox
+      - homepage.href=https://{{ main.subdomains.homebox }}.{{ docker_domain }}
+      - homepage.description=Hausinventar
+      - homepage.showStats=false
+    restart: unless-stopped
+    networks:
+      - {{ dockerall.external_network }}

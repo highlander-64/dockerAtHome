@@ -11,6 +11,7 @@ docker_container_selection:
   - cops
   - wud
   - homeassistant
+  - homebox
   - gethomepage
   - jellyfin
   - paperless-ngx

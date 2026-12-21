@@ -31,7 +31,7 @@ services:
       - traefik.http.routers.wud.tls=true
       - traefik.http.routers.wud.service=wud
       - traefik.http.services.wud.loadbalancer.server.port=3000
-      - homepage.group=Werkzeug
+      - homepage.group=Maschinenraum
       - homepage.name=What's up Docker
       - homepage.icon=whats-up-docker.png
       - homepage.href=https://{{ main.subdomains.wud }}.{{ docker_domain }}

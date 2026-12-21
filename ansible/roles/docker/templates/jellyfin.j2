@@ -27,7 +27,7 @@ services:
       - traefik.http.routers.jellyfin.tls=true
       - traefik.http.routers.jellyfin.service=jellyfin
       - traefik.http.services.jellyfin.loadbalancer.server.port=8096
-      - homepage.group=Unterhaltung
+      - homepage.group=Heimkino
       - homepage.icon=jellyfin.png 
       - homepage.name=JellyFin
       - homepage.href=https://{{ main.subdomains.jellyfin }}.{{ docker_domain }}

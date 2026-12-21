@@ -39,6 +39,7 @@ To close an idea issue automatically when its work is merged, add `Closes #<issu
 | --- | --- |
 | [Traefik](https://traefik.io/) | Reverse proxy and ingress controller |
 | [Home Assistant](https://www.home-assistant.io/) | Ultimate smart home manager |
+| [Homebox](https://homebox.software/) | Home inventory and organization |
 | [Paperless-ngx](https://docs.paperless-ngx.com/) | Paperless document management system |
 | [Mealie](https://mealie.io/) | Self-hosted recipe manager |
 | [Jellyfin](https://jellyfin.org/) | Media manager |
