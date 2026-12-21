@@ -106,6 +106,37 @@
     group: "{{ nas.groupid }}"
     state: directory
 
+- name: Create Immich storage directories
+  ansible.builtin.file:
+    dest: "{{ nas.mounts.immich_upload }}/{{ item }}"
+    mode: '0775'
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    state: directory
+  loop:
+    - upload
+    - library
+    - thumbs
+    - encoded-video
+    - profile
+    - backups
+
+- name: Create Immich storage marker files
+  ansible.builtin.copy:
+    content: ''
+    dest: "{{ nas.mounts.immich_upload }}/{{ item }}/.immich"
+    owner: "{{ nas.userid }}"
+    group: "{{ nas.groupid }}"
+    mode: '0664'
+    force: false
+  loop:
+    - upload
+    - library
+    - thumbs
+    - encoded-video
+    - profile
+    - backups
+
 # Create mount directory for the existing Immich photo archive
 - name: Ensure Immich archive directory exists
   ansible.builtin.file:

@@ -42,6 +42,11 @@ services:
       - homepage.href=https://{{ main.subdomains.immich }}.{{ docker_domain }}
       - homepage.description=Fotos und Videos
       - homepage.showStats=false
+      - homepage.widget.type=immich
+      - homepage.widget.url=https://{{ main.subdomains.immich }}.{{ docker_domain }}
+      - homepage.widget.key={{ secret_immich.key }}
+      - homepage.widget.version=2
+      - homepage.widget.fields=["users" ,"photos", "videos", "storage"]
     depends_on:
       - redis
       - database
