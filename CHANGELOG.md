@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.14](https://github.com/highlander-64/dockerAtHome/compare/v1.0.13...v1.0.14) (2026-12-21)
+
+
+### Bug Fixes
+
+* Add Immich as photo management ([#128](https://github.com/highlander-64/dockerAtHome/issues/128)) ([34e294d](https://github.com/highlander-64/dockerAtHome/commit/34e294d6c3849a5d712365e107915b21102c18f9)), refs [#94](https://github.com/highlander-64/dockerAtHome/issues/94)
+
 ## [1.0.13](https://github.com/highlander-64/dockerAtHome/compare/v1.0.12...v1.0.13) (2026-12-21)
 
 
