@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/highlander-64/dockerAtHome/compare/v1.1.0...v1.1.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Adjust Donetick configuration, switch from config file to enviro… ([#143](https://github.com/highlander-64/dockerAtHome/issues/143)) ([9c15335](https://github.com/highlander-64/dockerAtHome/commit/9c153352c9d2e5187b32227989b42454ca0cbf11))
+
 ## [1.1.0](https://github.com/highlander-64/dockerAtHome/compare/v1.0.17...v1.1.0) (2026-12-24)
 
 
