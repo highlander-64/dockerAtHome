@@ -40,7 +40,6 @@
 - name: Ensure video directory exists
   file:
     dest: "{{ nas.mounts.media }}/video"
-    mode: 0775
     state: directory
 # Mount video directory from Synology
 - name: Mount share from nfs server
@@ -54,7 +53,6 @@
 - name: Ensure music directory exists
   file:
     dest: "{{ nas.mounts.media }}/music"
-    mode: 0775
     state: directory
 # Mount music directory from Synology
 - name: Mount share from nfs server
