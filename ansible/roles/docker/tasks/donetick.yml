@@ -1,0 +1,55 @@
+---
+# task to setup donetick
+- name: Create donetick directory
+  ansible.builtin.file:
+    path: "{{ dockerall.compose_files_path }}donetick"
+    state: directory
+    owner: docker
+    group: docker
+
+- name: Create donetick data directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: docker
+    group: docker
+  loop:
+    - "{{ dockerall.data_path }}donetick-data"
+    - "{{ dockerall.data_path }}donetick-data/config"
+
+- name: Generate persistent Donetick JWT secret
+  ansible.builtin.copy:
+    content: "{{ lookup('password', '/dev/null length=32 chars=ascii_letters,digits') }}"
+    dest: "{{ dockerall.data_path }}donetick-data/.jwt_secret"
+    owner: docker
+    group: docker
+    mode: '0600'
+    force: false
+  no_log: true
+
+- name: Read Donetick JWT secret
+  ansible.builtin.slurp:
+    src: "{{ dockerall.data_path }}donetick-data/.jwt_secret"
+  register: donetick_jwt_secret_file
+  no_log: true
+
+- name: Set Donetick JWT secret
+  ansible.builtin.set_fact:
+    donetick_jwt_secret: "{{ donetick_jwt_secret_file.content | b64decode | trim }}"
+  no_log: true
+
+- name: Configure donetick and ensure its containers are running
+  block:
+    - name: Copy donetick templates
+      ansible.builtin.template:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        owner: docker
+        group: docker
+        mode: "{{ item.mode }}"
+      loop: "{{ donetick.templates }}"
+
+    - name: Ensure donetick containers are running
+      community.docker.docker_compose_v2:
+        project_src: "{{ dockerall.compose_files_path }}donetick"
+        state: present

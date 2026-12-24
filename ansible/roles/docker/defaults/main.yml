@@ -12,6 +12,7 @@ docker_container_selection:
   - wud
   - homeassistant
   - homebox
+  - donetick
   - gethomepage
   - jellyfin
   - immich

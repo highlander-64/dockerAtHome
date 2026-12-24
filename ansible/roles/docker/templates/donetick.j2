@@ -1,0 +1,42 @@
+#######################################
+# Donetick - household tasks and routines
+#######################################
+
+networks:
+  {{ dockerall.external_network }}:
+    name: {{ dockerall.external_network }}
+    external: true
+
+services:
+  donetick:
+    image: donetick/donetick:{{ docker.donetick }}
+    container_name: donetick
+    environment:
+      DT_ENV: selfhosted
+      DT_SQLITE_PATH: /donetick-data/donetick.db
+      TZ: Europe/Berlin
+    volumes:
+      - {{ dockerall.data_path }}donetick-data:/donetick-data
+      - {{ dockerall.data_path }}donetick-data/config:/config
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.donetick.entryPoints=websecure
+      - traefik.http.routers.donetick.rule=Host(`{{ main.subdomains.donetick }}.{{ docker_domain }}`)
+      - traefik.http.routers.donetick.tls=true
+      - traefik.http.routers.donetick.service=donetick
+      - traefik.http.services.donetick.loadbalancer.server.port=2021
+      - homepage.group=Haus
+      - homepage.icon=donetick.png
+      - homepage.name=Donetick
+      - homepage.href=https://{{ main.subdomains.donetick }}.{{ docker_domain }}
+      - homepage.description=Haushaltsaufgaben & Routinen
+      - homepage.showStats=false
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:2021/api/v1/health || exit 1
+      start_period: 1m
+      timeout: 5s
+      interval: 1m
+      retries: 3
+    restart: unless-stopped
+    networks:
+      - {{ dockerall.external_network }}

@@ -19,6 +19,7 @@ main:
     paperless: dokumente
     homeassistant: ha
     homebox: inventar
+    donetick: aufgaben
     immich: fotos
 
 dockerall:

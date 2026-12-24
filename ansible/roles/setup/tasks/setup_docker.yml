@@ -16,6 +16,10 @@
       ansible.builtin.get_url:
         url: https://download.docker.com/linux/ubuntu/gpg
         dest: /etc/apt/keyrings/docker.asc
+      register: docker_key_download
+      changed_when:
+        - docker_key_download.changed
+        - not ansible_check_mode
 
     - name: Add Docker repository
       ansible.builtin.apt_repository:
