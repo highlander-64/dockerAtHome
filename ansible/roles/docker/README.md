@@ -80,6 +80,7 @@ docker:
   fritzbox_exporter:
   homeassistant:
   homebox:
+  donetick:
   mealie:
   cadvisor:
   node_exporter:
@@ -110,6 +111,8 @@ The Synology NFS exports for `/volume1/Bilder` and `/volume1/photo` must preserv
 After the initial login, create an external library for the administrator and add `/external/photos` as its import path. Run a scan to import the existing archive. Mobile uploads are stored automatically in `/Bilder` through the writable `/data` upload location.
 
 Homebox runtime settings are configurable through `homebox_mode`, `homebox_log_level`, `homebox_log_format`, `homebox_web_max_upload_size`, `homebox_allow_analytics`, `homebox_allow_registration`, and `homebox_trust_proxy`. The defaults are production mode, info/text logging, a 10 MB upload limit, analytics disabled, registration disabled, and proxy headers trusted. Set `homebox_allow_registration` to `true` only while creating the first user.
+
+`main.subdomains.donetick` defines the Donetick hostname label and defaults to `aufgaben`. `secret_donetick.jwt_secret` is stored in `inventory/group_vars/all/secrets.sops.yml` and must be at least 32 characters long. Generate a suitable value with `openssl rand -hex 32`, add it through the SOPS editor, and do not commit the plaintext value.
 
 `monitor.grafana_org_name` sets both the Grafana anonymous organization and the name applied to the default organization through the Grafana API. It defaults to `KDS115`.
 
