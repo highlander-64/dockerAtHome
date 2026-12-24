@@ -31,6 +31,56 @@ homebox_allow_analytics: false
 homebox_allow_registration: false
 homebox_trust_proxy: true
 
+# Donetick runtime configuration.
+donetick_name: selfhosted
+donetick_is_done_tick_dot_com: false
+donetick_is_user_creation_disabled: false
+donetick_database_type: sqlite
+donetick_database_migration: true
+donetick_jwt_session_time: 168h
+donetick_jwt_max_refresh: 1440h
+donetick_server_port: 2021
+donetick_server_read_timeout: 10s
+donetick_server_write_timeout: 10s
+donetick_server_rate_period: 60s
+donetick_server_rate_limit: 300
+donetick_server_cors_allow_origins: []
+donetick_server_serve_frontend: true
+donetick_server_serve_swagger: true
+donetick_logging_level: info
+donetick_logging_encoding: json
+donetick_logging_development: false
+donetick_scheduler_due_job: 30m
+donetick_scheduler_overdue_job: 3h
+donetick_scheduler_pre_due_job: 3h
+donetick_email_host: null
+donetick_email_port: null
+donetick_email_key: null
+donetick_email_address: null
+donetick_email_user: null
+donetick_email_app_host: null
+donetick_email_log_raw_url: true
+donetick_oauth2_client_id: null
+donetick_oauth2_client_secret: null
+donetick_oauth2_auth_url: null
+donetick_oauth2_token_url: null
+donetick_oauth2_user_info_url: null
+donetick_oauth2_redirect_url: null
+donetick_oauth2_name: null
+donetick_realtime_enabled: true
+donetick_realtime_sse_enabled: true
+donetick_realtime_heartbeat_interval: 60s
+donetick_realtime_connection_timeout: 120s
+donetick_realtime_max_connections: 1000
+donetick_realtime_max_connections_per_user: 5
+donetick_realtime_event_queue_size: 2048
+donetick_realtime_cleanup_interval: 2m
+donetick_realtime_stale_threshold: 5m
+donetick_realtime_enable_compression: true
+donetick_realtime_enable_stats: true
+donetick_realtime_allowed_origins:
+  - "*"
+
 # Immich runtime configuration.
 immich_allow_setup: false
 immich_trusted_proxies: 172.19.0.0/16
