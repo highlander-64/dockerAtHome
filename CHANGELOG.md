@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.17](https://github.com/highlander-64/dockerAtHome/compare/v1.0.16...v1.0.17) (2026-12-24)
+
+
+### Bug Fixes
+
+* NFS mount setting removed permissions for other users. This is f… ([#139](https://github.com/highlander-64/dockerAtHome/issues/139)) ([241a5ce](https://github.com/highlander-64/dockerAtHome/commit/241a5ce081d42b67e65db2334ec94349d09514c5))
+
 ## [1.0.16](https://github.com/highlander-64/dockerAtHome/compare/v1.0.15...v1.0.16) (2026-12-21)
 
 
