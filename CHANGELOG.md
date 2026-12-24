@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/highlander-64/dockerAtHome/compare/v1.0.17...v1.1.0) (2026-12-24)
+
+
+### Features
+
+* Add Donetick as new application for Task Management ([#141](https://github.com/highlander-64/dockerAtHome/issues/141)) ([0dab94e](https://github.com/highlander-64/dockerAtHome/commit/0dab94e44c1e029a5434436eab4350f3b3893e06))
+
 ## [1.0.17](https://github.com/highlander-64/dockerAtHome/compare/v1.0.16...v1.0.17) (2026-12-24)
 
 
