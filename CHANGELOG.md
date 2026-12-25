@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/highlander-64/dockerAtHome/compare/v1.1.1...v1.1.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* Switch speedtest exporter,the old one is not maintained anymore. ([#146](https://github.com/highlander-64/dockerAtHome/issues/146)) ([02003aa](https://github.com/highlander-64/dockerAtHome/commit/02003aa02e406276b67071a22630ebaa54185443))
+
 ## [1.1.1](https://github.com/highlander-64/dockerAtHome/compare/v1.1.0...v1.1.1) (2026-12-24)
 
 
