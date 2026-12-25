@@ -84,7 +84,7 @@ services:
       - --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=duckdns
       - --certificatesresolvers.letsencrypt.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53
 
-    restart: always
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "traefik", "healthcheck", "--ping"]
       interval: 30s
