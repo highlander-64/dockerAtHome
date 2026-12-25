@@ -118,7 +118,7 @@ Homebox runtime settings are configurable through `homebox_mode`, `homebox_log_l
 
 `monitor.prometheus_group` sets the Prometheus `group` label and the `monitor` external label suffix. It defaults to `kds115`.
 
-`monitor_speedtest_scrape_interval` controls how often the Speedtest Exporter runs a test. It defaults to `4h`. The exporter is deployed with the other monitoring clients and exposes download, upload, ping, and jitter metrics to Prometheus.
+`monitor_speedtest_scrape_interval` controls how often the BlackDark Speedtest Exporter runs a test. It defaults to `1h`. The exporter is deployed with the other monitoring clients and exposes download, upload, ping, and jitter metrics to Prometheus.
 
 ### Temporary speedtest diagnosis
 
@@ -126,7 +126,7 @@ For a temporary diagnosis, override the interval with a shorter Prometheus durat
 
     ansible-playbook playbooks/docker.yml --limit jarvis -e monitor_speedtest_scrape_interval=15m
 
-The temporary interval remains active until the next playbook run without the extra variable. Restore the normal four-hour interval with:
+The temporary interval remains active until the next playbook run without the extra variable. Restore the normal one-hour interval with:
 
     ansible-playbook playbooks/docker.yml --limit jarvis
 
