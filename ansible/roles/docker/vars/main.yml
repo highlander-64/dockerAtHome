@@ -16,7 +16,7 @@ backup:
 docker:
   cops: version-4.6.1
   fritzbox_exporter: 4.1.0
-  homeassistant: 2026.12.2
+  homeassistant: 2026.12.3
   homebox: 0.27.1
   donetick: v0.1.91
   mealie: v3.33.0
