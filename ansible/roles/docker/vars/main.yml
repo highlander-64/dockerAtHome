@@ -16,7 +16,7 @@ backup:
 docker:
   cops: version-4.6.1
   fritzbox_exporter: 4.1.0
-  homeassistant: 2026.12.2
+  homeassistant: 2026.12.3
   homebox: 0.27.1
   donetick: v0.1.91
   mealie: v3.33.0
@@ -24,17 +24,17 @@ docker:
   node_exporter: v1.13.1
   blackbox_exporter: v0.27.0
   speedtest_exporter: sha-13036e6
-  grafana: 13.4.0
+  grafana: 13.4.1
   prometheus: v3.17.0
   traefik: v3.8.3
   wud: 9.11.0
   socket_proxy: v0.5.0
-  gethomepage: v2.10.0
+  gethomepage: v2.11.0
   jellyfin: 12.4
-  immich: v4.0.0
-  immich_postgres: 19-vectorchord1.5.0-upgrade
+  immich: v4.0.1
+  immich_postgres: 19-vectorchord1.5.0
   valkey: 9.2.2
-  paperless_ngx: 3.6.2
+  paperless_ngx: 3.6.3
 
 cops:
   templates:
