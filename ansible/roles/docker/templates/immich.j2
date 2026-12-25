@@ -50,7 +50,7 @@ services:
     depends_on:
       - redis
       - database
-    restart: always
+    restart: unless-stopped
     healthcheck:
       disable: false
     networks:
@@ -66,7 +66,7 @@ services:
       IMMICH_LOG_FORMAT: console
     volumes:
       - {{ dockerall.data_path }}immich-data/model-cache:/cache
-    restart: always
+    restart: unless-stopped
     healthcheck:
       disable: false
     networks:
@@ -77,7 +77,7 @@ services:
     container_name: immich_redis
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
-    restart: always
+    restart: unless-stopped
     networks:
       - {{ dockerall.external_network }}
 
@@ -92,7 +92,7 @@ services:
     volumes:
       - {{ dockerall.data_path }}immich-data/postgres:/var/lib/postgresql/data
     shm_size: 128mb
-    restart: always
+    restart: unless-stopped
     healthcheck:
       disable: false
     networks:

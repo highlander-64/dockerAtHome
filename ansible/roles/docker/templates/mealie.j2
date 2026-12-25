@@ -11,7 +11,7 @@ services:
   mealie:
     image: ghcr.io/mealie-recipes/mealie:{{ docker.mealie }}
     container_name: mealie
-    restart: always
+    restart: unless-stopped
     user:
       {{ dockerall.id }}:{{ dockerall.group }}
     labels:

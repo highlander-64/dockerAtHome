@@ -38,6 +38,7 @@ services:
       - homepage.icon=homepage.png
       - homepage.href=https://{{ main.subdomains.homepage }}.{{ docker_domain }}
       - homepage.description=Diese Seite
+    restart: unless-stopped
     networks:
       - {{ dockerall.external_network }}
       - {{ dockerall.internal_network }}
