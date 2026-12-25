@@ -4,6 +4,7 @@
   "timezone": "Europe/Berlin",
   "schedule": ["before 5am on Saturday"],
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "dependencyDashboardApproval": false,
   "prCreation": "immediate",
   "semanticCommits": "enabled",
