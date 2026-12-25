@@ -23,7 +23,7 @@ docker:
   cadvisor: v0.55.1
   node_exporter: v1.13.1
   blackbox_exporter: v0.27.0
-  speedtest_exporter: v3.5.4
+  speedtest_exporter: sha-13036e6
   grafana: 13.4.0
   prometheus: v3.17.0
   traefik: v3.8.3

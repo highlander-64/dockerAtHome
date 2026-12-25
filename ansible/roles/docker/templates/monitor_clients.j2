@@ -79,7 +79,7 @@ services:
     restart: unless-stopped
 
   speedtest-exporter:
-    image: ghcr.io/miguelndecarvalho/speedtest-exporter:{{ docker.speedtest_exporter }}
+    image: blackdark93/prometheus-speedtest-exporter:{{ docker.speedtest_exporter }}
     networks:
       - {{ dockerall.external_network }}
     restart: unless-stopped

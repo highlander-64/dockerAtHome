@@ -116,11 +116,13 @@ scrape_configs:
 ### speedtest-exporter
 
   - job_name: speedtest-exporter
-    metrics_path: /metrics
+    metrics_path: /probe
+    params:
+      script: [speedtest]
     scrape_interval: '{{ monitor_speedtest_scrape_interval }}'
     scrape_timeout: 1m
     static_configs:
-      - targets: ['speedtest-exporter:9798']
+      - targets: ['speedtest-exporter:9469']
         labels:
           node: '{{ inventory_hostname }}'
           group: '{{ monitor.prometheus_group }}'
