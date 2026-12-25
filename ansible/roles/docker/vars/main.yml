@@ -34,7 +34,7 @@ docker:
   immich: v4.0.1
   immich_postgres: 19-vectorchord1.5.0
   valkey: 9.2.2
-  paperless_ngx: 3.6.2
+  paperless_ngx: 3.6.3
 
 cops:
   templates:
